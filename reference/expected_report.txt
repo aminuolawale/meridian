@@ -1,0 +1,405 @@
+=== MERIDIAN Textbook Numerical Verification Report ===
+
+[Chapter 1: Sensor & PSF Physics]
+ plate_scale              = 1.55111
+ airy_first_null          = 1.38366
+ airy_fwhm                = 1.16734
+ t_swamp_10               = 90
+ t_5pct                   = 87.8049
+ wing_m25_pct             = 6.61777
+ wing_m40_pct             = 1.53092
+ wing_g_pct               = 0.00152588
+ neff_g                   = 14.1636
+ neff_m25                 = 27.3128
+ neff_m40                 = 20.1785
+ rM_25                    = 2.21141
+ rM_40                    = 2.8737
+
+[Chapters 2 & 3: CRLB, Proper Coaddition, GESD & Robust IRLS]
+ ch2_rho3_arith                     = 0.7331388390193015
+ ch2_rho3_ivar                      = 0.9065813416516484
+ ch2_rho3_psf                       = 0.944116261682013
+ ch2_rho3_homog                     = 0.6033638581482783
+ ex2_4_homog_over_crlb              = 0.7135060680126758
+ ch3_snr_crlb                       = 0.6111695043063532
+ ch3_snr_arith                      = 0.4582541411516724
+ ch3_snr_ivar                       = 0.5770551255150714
+ ch3_snr_psf                        = 0.5885088542041808
+ ch3_time_gain_vs_ivar_pct          = 12.173106229362428
+ ch3_time_gain_vs_psf_pct           = 7.849304678930791
+ ch3_time_gain_vs_arith_pct         = 77.87321522819903
+ ch3_fwhm_proper                    = 2.008412728246185
+ ch3_fwhm_psf                       = 2.028070316897356
+ ch3_fwhm_ivar                      = 2.1810672496649204
+ ch3_fwhm_arith                     = 2.394294098005048
+ ch3_rob_0pct                       = (0.0, 1.0009099946306796, 1.2073759481314035, 1.0046904820820708, 1.0282943097188884, 1.029554352700228, 1.0447833423666941)
+ ch3_rob_10pct                      = (10.0, 6.52037008292249, 1.5137052895509129, 6.139451633331971, 1.1139873431446738, 1.721365943278647, 1.1339753529869616)
+ ch3_rob_12pct                      = (12.0, 7.630219301725987, 1.6547015130985445, 7.348353396564071, 1.159469475937253, 2.0723328022941714, 1.1959283705614734)
+ ch3_rob_14pct                      = (14.000000000000002, 8.67332041749311, 1.8192707875630008, 8.471387666114257, 1.32906847136861, 2.4836701860877777, 1.4115423226063077)
+ ch3_rob_16pct                      = (16.0, 9.67078718575087, 1.937244098849917, 9.514871564191031, 1.4675053913736065, 2.8765776219003554, 1.6065539961282365)
+ ch3_rob_20pct                      = (20.0, 11.753498647382752, 2.7103500817374737, 11.673719213853778, 2.6489939071548942, 4.264087683761213, 2.8694385901822472)
+ ch3_rob_trials_below_10pct_and_from_10pct = (1500, 12000)
+
+[Chapter 4: Wide-Field 2D Rotating-Skyglow Separation & 3x3 SPCC]
+ nebula_peak              = 49.668469046082706
+ abe_flux_bias_pct        = -77.9225381742902
+ mer_flux_bias_pct        = -14.367712981541503
+ abe_min_moat             = -4.8908346908072815
+ mer_min_moat             = -3.3192509005273365
+ abe_rmse                 = 14.752260623363412
+ mer_rmse                 = 2.279144621095317
+ g_max_err                = 0.13189400713100952
+ g_max_rel_pct            = 0.3905095157926475
+ q_max_err                = 0.2760056072720971
+ q_max_rel_pct            = 2.760056072720971
+ c0_hat                   = 127.10535145903421
+ c0_true                  = 125.0
+ sig_stack_emp            = 0.7044524174401368
+ spcc_o5_diag_err_pct     = (5.767386612405612, 11.323026015135207)
+ spcc_m2_diag_err_pct     = (6.548907390457959, 11.777376000303352)
+ spcc_o5_mat_err_pct      = (0.6153315595113007, 0.49433807632263127)
+ spcc_m2_mat_err_pct      = (0.9302064712294666, 1.1823917674351758)
+
+[Chapter 5: Multiresolution RL-MAP vs Unregularized RL]
+ starlet_norm_lvl1          = 0.72349
+ rmse_obs                   = 20.2335
+ rl_best_iter               = 25
+ rl_best_rmse               = 14.2616
+ rl_best_bg_std             = 7.76776
+ rl_iter120_rmse            = 22.2672
+ ms_iter120_rmse            = 10.9539
+ ms_best_rmse               = 10.8596
+ ms_best_iter               = 102
+ tik_best_rmse              = 17.9803
+ bg_std_obs                 = 5.2782
+ bg_std_rl120               = 14.7987
+ bg_std_ms120               = 2.71567
+ flux_drift_rl_vs_obs_pct   = 1.93821e-14
+ flux_drift_ms_vs_obs_pct   = 0.0198383
+ min_rl_ring                = 0.415199
+ min_ms_ring                = 0.558483
+ min_tik_ring               = -3.81223
+ chi2_ms                    = 0.699885
+ chi2_rl                    = 0.291326
+
+[Chapter 6: GAT Variance Stabilization & Global/Per-Scale SURE]
+ gat_var_low                = 1.1826143201449213
+ gat_var_mid                = 1.0218710211237698
+ gat_var_high               = 1.013015758013542
+ raw_var_high               = 206.78318669760213
+ gat_var_mc_and_exact_by_lam = {0.2: (1.183, 1.188), 3.77: (1.128, 1.06), 6.32: (1.022, 1.029), 8.93: (1.063, 1.017), 10.62: (1.082, 1.012), 17.83: (0.992, 1.005)}
+ gat_inv_bias_lam1_pct      = -2.381839278058795
+ gat_inv_bias_lam10_pct     = 0.14761030811405007
+ oracle_tau                 = 1.75
+ oracle_mse                 = 0.12882509514894563
+ sure_tau                   = 1.55
+ oracle_mse_at_sure_tau     = 0.1332289895274743
+ sure_penalty_pct           = 3.4185065987624164
+ perscale_taus              = [2.3, 1.55, 1.15, 1.2]
+ perscale_mse               = 0.11538913352891461
+ perscale_gain_pct          = 13.390371015972303
+
+[Chapter 7: Dynamic Range & SNR-Gated Stretch]
+ ratio_neb_to_noise_mtf       = 0.185687
+ ratio_neb_to_noise_asinh     = 0.0831488
+ ratio_neb_to_noise_ghs       = 0.711759
+ ratio_neb_to_noise_meridian  = 1.18812
+ mtf_noise_gain               = 0.129613
+ asinh_noise_gain             = 0.130288
+ ghs_noise_gain               = 0.0262572
+ mer_noise_gain               = 0.00983151
+ mer_disp_neg25               = 0.015125
+ mer_disp_zero                = 0.06
+ mer_disp_pos25               = 0.104875
+ rb_true                      = 4
+ rb_mtf_per_channel           = 1.01001
+ rb_lupton_clipped            = 2.63351
+ rb_meridian_hue              = 4
+ rb_meridian_after_pedestal   = 3.38983
+ mer_noise_gain_with_pedestal = 0.00924162
+
+[Section 5.6: iteration budget against error (single Poisson frames;Fig. 5.3)]
+ worked-example realization:
+ fwhm_obs = 2.5031 px, obs_rmse = 20.2335, obs_bg = 5.2782
+ eta=0.00 it= 12 | plain RL: gain=1.37x rmse=15.85 bg=6.32 | multires RL: gain=1.02x rmse=18.94 bg=1.56
+ eta=0.12 it= 20 | plain RL: gain=1.61x rmse=14.43 bg=7.22 | multires RL: gain=1.14x rmse=16.92 bg=1.78
+ eta=0.22 it= 30 | plain RL: gain=1.81x rmse=14.43 bg=8.30 | multires RL: gain=1.24x rmse=15.05 bg=1.96
+ eta=0.32 it= 41 | plain RL: gain=1.94x rmse=15.36 bg=9.39 | multires RL: gain=1.32x rmse=13.54 bg=2.12
+ eta=0.42 it= 53 | plain RL: gain=2.04x rmse=16.66 bg=10.45 | multires RL: gain=1.40x rmse=12.39 bg=2.28
+ eta=0.54 it= 69 | plain RL: gain=2.12x rmse=18.32 bg=11.69 | multires RL: gain=1.50x rmse=11.45 bg=2.44
+ eta=0.66 it= 87 | plain RL: gain=2.17x rmse=19.94 bg=12.91 | multires RL: gain=1.59x rmse=10.96 bg=2.57
+ eta=0.78 it=105 | plain RL: gain=2.21x rmse=21.30 bg=13.99 | multires RL: gain=1.67x rmse=10.86 bg=2.66
+ eta=0.90 it=124 | plain RL: gain=2.24x rmse=22.50 bg=15.00 | multires RL: gain=1.74x rmse=11.00 bg=2.73
+ eta=1.00 it=140 | plain RL: gain=2.26x rmse=23.38 bg=15.77 | multires RL: gain=1.79x rmse=11.21 bg=2.78
+ mean over 24 seeds (95% half-widths in brackets):
+ obs_rmse = 21.87 [0.39], obs_bg = 5.61 [0.40]
+ eta=0.00 it= 12 | plain RL: gain=1.34[0.05] rmse=19.18[0.55] bg=7.09[0.70] | multires RL: gain=1.09[0.05] rmse=20.50[0.56] bg=1.69[0.37]
+ eta=0.12 it= 20 | plain RL: gain=1.49[0.07] rmse=18.62[0.69] bg=9.04[0.87] | multires RL: gain=1.22[0.05] rmse=19.30[0.74] bg=1.88[0.41]
+ eta=0.22 it= 30 | plain RL: gain=1.61[0.09] rmse=18.73[0.79] bg=10.94[0.99] | multires RL: gain=1.33[0.06] rmse=18.30[0.87] bg=2.01[0.44]
+ eta=0.32 it= 41 | plain RL: gain=1.70[0.10] rmse=19.25[0.85] bg=12.62[1.07] | multires RL: gain=1.40[0.07] rmse=17.54[0.97] bg=2.11[0.47]
+ eta=0.42 it= 53 | plain RL: gain=1.77[0.12] rmse=19.98[0.90] bg=14.13[1.13] | multires RL: gain=1.46[0.08] rmse=16.95[1.02] bg=2.18[0.49]
+ eta=0.54 it= 69 | plain RL: gain=1.83[0.14] rmse=21.00[0.96] bg=15.75[1.20] | multires RL: gain=1.52[0.09] rmse=16.41[1.06] bg=2.24[0.50]
+ eta=0.66 it= 87 | plain RL: gain=1.89[0.15] rmse=22.08[1.01] bg=17.21[1.26] | multires RL: gain=1.57[0.09] rmse=15.98[1.07] bg=2.29[0.51]
+ eta=0.78 it=105 | plain RL: gain=1.93[0.16] rmse=23.07[1.05] bg=18.39[1.30] | multires RL: gain=1.61[0.10] rmse=15.69[1.07] bg=2.33[0.52]
+ eta=0.90 it=124 | plain RL: gain=1.97[0.17] rmse=23.99[1.09] bg=19.40[1.33] | multires RL: gain=1.64[0.10] rmse=15.46[1.06] bg=2.37[0.52]
+ eta=1.00 it=140 | plain RL: gain=2.00[0.17] rmse=24.69[1.12] bg=20.11[1.35] | multires RL: gain=1.66[0.11] rmse=15.31[1.05] bg=2.40[0.52]
+
+[Stress tests: covariance, mismatch, likelihood, risk-estimator bias]
+ -- variance_audit
+ flat_broadband_first_order_err_pct = -0.0006007940805630163
+ flat_narrowband_first_order_err_pct = -0.4429328333842797
+ shared_dark_corr = 0.0038173205169479843
+ stack_var_ratio_M50 = 1.1870487053304513
+ stack_var_ratio_M200 = 1.7596467828726492
+ stack_var_ratio_M50_mc = 1.1714945956775138
+ stack_var_ratio_M50_mc_ci95 = 0.051343014403687624
+ stack_var_ratio_M50_mc_trials = 4000
+ -- identifiability
+ coverage=  5.0 deg cond=1.97e+03 shape_rmse=2.220 +/- 0.951
+ coverage= 10.0 deg cond=492 shape_rmse=1.289 +/- 0.408
+ coverage= 15.0 deg cond=219 shape_rmse=1.021 +/- 0.227
+ coverage= 20.0 deg cond=124 shape_rmse=0.906 +/- 0.142
+ coverage= 30.0 deg cond=55.6 shape_rmse=0.811 +/- 0.069
+ coverage= 45.0 deg cond=25.2 shape_rmse=0.764 +/- 0.038
+ coverage= 60.0 deg cond=23.8 shape_rmse=0.746 +/- 0.032
+ coverage= 90.0 deg cond=23.3 shape_rmse=0.733 +/- 0.032
+ coverage=105.0 deg cond=23.6 shape_rmse=0.731 +/- 0.033
+ mismatch.nominal = ((0.7535656730909605, 0.011499953805190996), (0.9970203704458798, 0.018651016956806463), 'flagged 0/8', 'plane-fit baseline', (3.666220919562857, 0.02599073226951997))
+ mismatch.azimuthal_gradient = ((6.975731110245972, 0.03302305332220474), (3.394156840839497, 0.08040190806335058), 'flagged 8/8', 'plane-fit baseline', (3.6662209195628566, 0.025990732269520957))
+ mismatch.static_sensor_gradient = ((4.427792711868187, 0.035732206467653245), (0.99702037044588, 0.01865101695680701), 'flagged 0/8', 'plane-fit baseline', (3.666220919562856, 0.025990732269520804))
+ mismatch.cubic_airmass = ((1.2407073487987017, 0.022409737215809928), (1.5971108617558396, 0.0424460222429279), 'flagged 8/8', 'plane-fit baseline', (3.796087961967424, 0.02196424811235029))
+ mismatch.flux_norm_error = ((0.7592700385272506, 0.0149933920151867), (1.0282190435134793, 0.019775075278429467), 'flagged 0/8', 'plane-fit baseline', (3.6628325013679612, 0.025974438697439806))
+ chi2_dof = 2188
+ chi2_flag_threshold = 1.0907011082735352
+ null_directions_nominal = 0
+ null_directions_free_azimuthal = 2
+ psi_profile_rmse = (0.9534142732275288, 0.023418274459454387)
+ psi_profile_angle_deg = (17.625, 0.886723924215025)
+ psi_true_deg = 16.69924423399362
+ psi_grid_step_deg = 3.0
+ -- rejection_background_chain
+ condition_number = 23.624255844389932
+ chi2_flag_threshold = 1.0907011082735352
+ impulse_fraction = 0.02
+ rejection_threshold_sigma = 4.0
+ nominal.clean_rmse = (0.7535656730909605, 0.011499953805190996)
+ nominal.clean_chi2 = (0.9970203704458798, 0.018651016956806463)
+ nominal.clean_rej_rmse = (0.7560085930435942, 0.012334248647192502)
+ nominal.clean_rej_chi2 = (0.9928491689729336, 0.021019337680002984)
+ nominal.clean_rej_frac = (0.0002362055933484505, 0.00023507646884626552)
+ nominal.hit_rmse = (1.420570951083338, 0.04698887053652872)
+ nominal.hit_chi2 = (3.8357326531288294, 0.2961445411614861)
+ nominal.hit_rej_rmse = (0.7638156788867712, 0.014504940472841643)
+ nominal.hit_rej_chi2 = (0.9757879528871688, 0.018329790490859303)
+ nominal.hit_rej_frac = (0.02017195767195767, 0.0017707662308601832)
+ nominal.clean_chi2_flagged = 0/8
+ nominal.clean_rej_chi2_flagged = 0/8
+ nominal.hit_chi2_flagged = 8/8
+ nominal.hit_rej_chi2_flagged = 0/8
+ azimuthal_gradient.clean_rmse = (6.975731110245972, 0.03302305332220474)
+ azimuthal_gradient.clean_chi2 = (3.394156840839497, 0.08040190806335058)
+ azimuthal_gradient.clean_rej_rmse = (6.664475093914795, 0.03608739426223327)
+ azimuthal_gradient.clean_rej_chi2 = (2.3518127443420855, 0.0494269312330206)
+ azimuthal_gradient.clean_rej_frac = (0.03807634164777022, 0.0017202135154484822)
+ azimuthal_gradient.hit_rmse = (7.061833119381545, 0.10780615313278633)
+ azimuthal_gradient.hit_chi2 = (6.190588817763919, 0.30084895578315907)
+ azimuthal_gradient.hit_rej_rmse = (6.670925345338275, 0.05381179115745006)
+ azimuthal_gradient.hit_rej_chi2 = (2.288406018230692, 0.046872623992148005)
+ azimuthal_gradient.hit_rej_frac = (0.05829554043839758, 0.0025930694794700066)
+ azimuthal_gradient.clean_chi2_flagged = 8/8
+ azimuthal_gradient.clean_rej_chi2_flagged = 8/8
+ azimuthal_gradient.hit_chi2_flagged = 8/8
+ azimuthal_gradient.hit_rej_chi2_flagged = 8/8
+ static_sensor_gradient.clean_rmse = (4.427792711868187, 0.035732206467653245)
+ static_sensor_gradient.clean_chi2 = (0.99702037044588, 0.01865101695680701)
+ static_sensor_gradient.clean_rej_rmse = (4.427101183355929, 0.037088294328319775)
+ static_sensor_gradient.clean_rej_chi2 = (0.9928491689729338, 0.021019337680003112)
+ static_sensor_gradient.clean_rej_frac = (0.0002362055933484505, 0.00023507646884626552)
+ static_sensor_gradient.hit_rmse = (4.563326740970814, 0.05633220444810875)
+ static_sensor_gradient.hit_chi2 = (3.83573265312883, 0.2961445411614868)
+ static_sensor_gradient.hit_rej_rmse = (4.430303348176792, 0.03470938822647178)
+ static_sensor_gradient.hit_rej_chi2 = (0.9757879528871687, 0.01832979049085969)
+ static_sensor_gradient.hit_rej_frac = (0.02017195767195767, 0.0017707662308601832)
+ static_sensor_gradient.clean_chi2_flagged = 0/8
+ static_sensor_gradient.clean_rej_chi2_flagged = 0/8
+ static_sensor_gradient.hit_chi2_flagged = 8/8
+ static_sensor_gradient.hit_rej_chi2_flagged = 0/8
+ -- spectral_color
+ stars_matrix = (0.014656469388960206, 0.0010318135427021334)
+ stars_diag = (2.080546004290103, 0.06929581651036729)
+ hii_region_matrix = (2.1474642852083603, 0.01936304780926479)
+ hii_region_diag = (2.4210499520554265, 0.0)
+ planetary_nebula_matrix = (11.360416025076827, 0.029491054897132673)
+ planetary_nebula_diag = (6.595893571857047, 0.0)
+ pure_halpha_matrix = (13.641985984281217, 0.235948051641614)
+ pure_halpha_diag = (3.2404305221529044, 0.0)
+ mean_fitted_matrix = [[0.523, 0.249, -0.112], [0.004, 0.812, -0.174], [0.065, -0.279, 0.898]]
+ diagonal_gains = [0.682, 0.686, 0.613]
+ -- likelihood_audit
+ whiteness.variance = (1.015991905721983, 0.07396685528108553)
+ whiteness.lag1_autocorr = (0.012668809937841289, 0.04468509971906577)
+ whiteness.lag2_autocorr = (0.015836644241111142, 0.03606395343693135)
+ faint.G_rmse = (8.103863244444856, 1.5308800039888135)
+ faint.G_star_bias_pct = (0.7295909684409052, 3.3070012047786927)
+ faint.G_neb_bias_pct = (1.5152890237122407, 2.1176175923644864)
+ faint.G_best_iter = 26.8
+ faint.G_runs_at_cap = 0
+ faint.Gm_rmse = (6.463870794284742, 1.7151962422388507)
+ faint.Gm_star_bias_pct = (0.6663985742775558, 2.897038516061125)
+ faint.Gm_neb_bias_pct = (1.572309276901036, 2.0206040355680623)
+ faint.Gm_best_iter = 133.6
+ faint.Gm_runs_at_cap = 0
+ faint.Q_rmse = (10.443423587968997, 1.799199603545387)
+ faint.Q_star_bias_pct = (-1.0002570595952556, 8.000450468441743)
+ faint.Q_neb_bias_pct = (1.630727896732069, 2.0554415396236068)
+ faint.Q_best_iter = 66.2
+ faint.Q_runs_at_cap = 0
+ faint.Qb_rmse = (6.268282067849033, 1.521678611598735)
+ faint.Qb_star_bias_pct = (-0.24471885180347375, 3.134550016343759)
+ faint.Qb_neb_bias_pct = (1.4924754331193024, 2.000741918162557)
+ faint.Qb_best_iter = 133.0
+ faint.Qb_runs_at_cap = 0
+ faint.J_rmse = (6.2868401297829335, 1.4408799099713634)
+ faint.J_star_bias_pct = (-0.2266689210205186, 3.092090257393105)
+ faint.J_neb_bias_pct = (1.491089729723385, 2.0034964412059515)
+ faint.J_best_iter = 136.2
+ faint.J_runs_at_cap = 0
+ faint.paired_Gm_over_G = (0.7912937205542271, 0.06951822497407843)
+ faint.paired_Q_over_G = (1.293671226918225, 0.10694580725318818)
+ faint.paired_Qb_over_Gm = (0.9733748719987251, 0.0415467880630262)
+ faint.paired_J_over_Gm = (0.978809541523567, 0.06497557456131078)
+ faint.paired_Q_over_Qb = (1.6893226306330855, 0.24036841768802356)
+ faint.paired_Qb_over_G = (0.7691120523713888, 0.04918537979162661)
+ faint.paired_J_over_G = (0.7727204298829412, 0.045512033575624916)
+ bright.G_rmse = (16.60322840363325, 6.335513225569506)
+ bright.G_star_bias_pct = (0.6400396412526366, 0.8651873716273973)
+ bright.G_neb_bias_pct = (0.7569834034864886, 2.9347970359186455)
+ bright.G_best_iter = 35.0
+ bright.G_runs_at_cap = 0
+ bright.Gm_rmse = (18.64849067166218, 5.873077739728626)
+ bright.Gm_star_bias_pct = (0.6832735779572374, 0.898728278062813)
+ bright.Gm_neb_bias_pct = (0.8107139805193174, 2.9544343821192767)
+ bright.Gm_best_iter = 298.2
+ bright.Gm_runs_at_cap = 0
+ bright.Q_rmse = (23.501685969244864, 4.815125654616681)
+ bright.Q_star_bias_pct = (0.638633332616052, 0.913262639630642)
+ bright.Q_neb_bias_pct = (1.3264109793538648, 2.2678635525162316)
+ bright.Q_best_iter = 337.8
+ bright.Q_runs_at_cap = 0
+ bright.Qb_rmse = (18.398467942809873, 5.396909401406006)
+ bright.Qb_star_bias_pct = (0.5148042087061122, 0.8468821515476793)
+ bright.Qb_neb_bias_pct = (0.7256911853624315, 2.975438382126166)
+ bright.Qb_best_iter = 338.0
+ bright.Qb_runs_at_cap = 1
+ bright.J_rmse = (17.293379036789105, 5.32249241329046)
+ bright.J_star_bias_pct = (0.5326229085656542, 0.8307010423041297)
+ bright.J_neb_bias_pct = (0.7273276739605072, 2.9770198440195257)
+ bright.J_best_iter = 349.8
+ bright.J_runs_at_cap = 1
+ bright.paired_Gm_over_G = (1.1550883303172905, 0.355029180004734)
+ bright.paired_Q_over_G = (1.480910090326476, 0.42040502163868054)
+ bright.paired_Qb_over_Gm = (0.9980422272238385, 0.12413886824871433)
+ bright.paired_J_over_Gm = (0.9329706723015404, 0.07752487715549612)
+ bright.paired_Q_over_Qb = (1.3014820118556691, 0.22062994690328952)
+ bright.paired_Qb_over_G = (1.135319658181264, 0.2589192014499997)
+ bright.paired_J_over_G = (1.0686056559234829, 0.28506949157724154)
+ -- deconv_robustness
+ seed_ms_rmse = (15.500789440578826, 1.0641593303307004)
+ seed_oracle_rl_rmse = (18.49776008446937, 0.6848924634037851)
+ seed_ratio_ms_over_oracle_rl = (0.8353168019571098, 0.0392487740172465)
+ seed_ms_wins = (24, 24)
+ n_seeds = 24
+ seed_ms_sd = 2.5195388446305613
+ seed_oracle_rl_sd = 1.6215740601591082
+ seed_chi2_sd = 0.10957282212750366
+ first_six_pairs_ms_rl = [(17.54, 20.64), (16.54, 19.29), (13.21, 17.51), (11.34, 17.97), (16.47, 19.14), (18.44, 21.23)]
+ first_six_paired_ratio = (0.8035786836362573, 0.09911613083099571)
+ first_six_ms = (15.589699865714222, 2.8636535155913427)
+ first_six_rl = (19.29783994998367, 1.5203678899552175)
+ headline_seed_ms_rmse_at_300_iters = 13.477055076124532
+ headline_seed_peak_ratio = 1.0525753496002306
+ seed_peak_ratio_min_mean_max_sd = (0.46635374869367363, 0.6909891871217652, 1.0869357708049896, 0.17776791510314974)
+ seeds_with_a_star_core_in_finest_support = (7, 24)
+ mean_ms_rmse_with_and_without_star_in_finest_support = (12.471759295880778, 16.7480371472192)
+ noiseless_star_core_finest_coeff_sigma = (2.5990991995088857, 2.8292534059973597, 1.5255856083141628)
+ noiseless_support_sizes_by_scale = [0, 16, 43]
+ seed_ms_chi2 = (0.6957823125052074, 0.04627947739966148)
+ paired_delta_rmse.gaussian_same_fwhm = (0.6432714931916541, 0.19941183036030552)
+ paired_delta_rmse.moffat_fwhm_plus15pct = (-0.03998253996948057, 1.0272474616002756)
+ paired_delta_rmse.moffat_fwhm_minus13pct = (0.6522771123767317, 0.5055795466020998)
+ paired_delta_rmse.moffat_beta_4p5 = (0.18099022842063514, 0.1187871324869355)
+ paired_delta_chi2.gaussian_same_fwhm = (-0.006951785746740546, 0.007742090887060496)
+ paired_delta_chi2.moffat_fwhm_plus15pct = (0.02764948942751257, 0.012504141922830699)
+ paired_delta_chi2.moffat_fwhm_minus13pct = (-0.021103448730499852, 0.01350921711389767)
+ paired_delta_chi2.moffat_beta_4p5 = (-0.002473275640224278, 0.0021220033934744504)
+ noiseless_rmse_and_peak_ratio.correct = (13.760955483312108, 0.6627231814593134)
+ noiseless_rmse_and_peak_ratio.gaussian_same_fwhm = (14.660098462606003, 0.6186557852210929)
+ noiseless_rmse_and_peak_ratio.moffat_fwhm_plus15pct = (13.40974818017157, 0.7018909597459596)
+ noiseless_rmse_and_peak_ratio.moffat_fwhm_minus13pct = (14.70624749762125, 0.6208652653213926)
+ noiseless_rmse_and_peak_ratio.moffat_beta_4p5 = (14.0545634330078, 0.6460876322501572)
+ noiseless_rmse_and_peak_ratio.plain_rl_correct_psf = (6.191339533714951, 0.8672257483599919)
+ -- heldout_scenes
+ ms_rmse = (17.992047473738833, 4.685507169489587)
+ oracle_rl_rmse = (19.856834088072638, 3.5505131179612732)
+ ratio_ms_over_oracle_rl = (0.8904886751479988, 0.10883444997919141)
+ ms_wins = 7
+ n_scenes = 8
+ -- nullspace
+ otf_at_nyquist = 0.020178770357155318
+ chi2_base = 0.699885272926205
+ chi2_with_ripple = 0.7031943655185146
+ rmse_base = 10.953948188209251
+ rmse_with_ripple = 13.626781274392112
+ chance_3sigma_per_60Mpx = 161987.76379561148
+ bonferroni_z_60Mpx = 6.138061567681814
+ -- sure_bias
+ exact = ((1.0504553403240176, 2.7327436163628533), (3.7869513889142117, 0.561301034997179))
+ corr_naive = ((-108.17666010040746, 2.217253172224792), (6.40444744486653, 0.7973277319496884))
+ corr_aware = ((0.5793379892701176, 2.6741415360897567), (3.961022408776527, 0.6637129036138787))
+ corr_level_var = [0.33333333333333337, 1.1666666666666667, 1.9166666666666665, 2.2916666666666665]
+ gat_faint_rd2_moments_at_lam0p2.variance = 1.1900763319210306
+ gat_faint_rd2_moments_at_lam0p2.skewness = -0.9958311172480955
+ gat_faint_rd2_moments_at_lam0p2.excess_kurtosis = 1.918677044193534
+ gat_faint_rd2_moments_at_lam0p2.clamped_fraction = 0.012352530972486038
+ gat_faint_rd2 = ((-1.342564566973779, 1.7124442897985153), (6.138244041665156, 0.7248801508367118))
+ gat_faint_rd2_mean_var = 1.1177450249412832
+ gat_faint_rd2_gauss_control = ((18.259969400176956, 1.722635895363643), (5.380764076126258, 0.6814615141326188))
+ gat_faint_rd2_gauss_control_at_tau1p5.true_mse = 0.3365813498253993
+ gat_faint_rd2_gauss_control_at_tau1p5.surviving_fraction = 0.2191736111111111
+ gat_faint_rd2_gauss_control_at_tau1p5.predicted_bias_pct = 19.648094097338184
+ gat_faint_rd2_symmetrized = ((0.7904101629424772, 1.6568417913518614), (5.499023480040993, 0.7265826811734315))
+ exact_on_gat_scene = ((-0.4374159899010605, 1.8076126593292705), (2.311906966073473, 0.3934842138763249))
+ gat_faint_rd0p5_moments_at_lam0p2.variance = 0.6400773596762575
+ gat_faint_rd0p5_moments_at_lam0p2.skewness = -0.375880892560343
+ gat_faint_rd0p5_moments_at_lam0p2.excess_kurtosis = -0.15104058526408126
+ gat_faint_rd0p5_moments_at_lam0p2.clamped_fraction = 0.08659320563156629
+ gat_faint_rd0p5 = ((-10.433784388112887, 1.2297508290018788), (1.6146444370101642, 0.3406478401776282))
+ gat_faint_rd0p5_mean_var = 0.9100024725227646
+ gat_faint_rd0p5_gauss_control = ((-10.644318376558289, 1.1741830003816849), (2.0864109459937192, 0.3792759144031558))
+ gat_faint_rd0p5_gauss_control_at_tau1p5.true_mse = 0.5272394180048354
+ gat_faint_rd0p5_gauss_control_at_tau1p5.surviving_fraction = 0.24335763888888887
+ gat_faint_rd0p5_gauss_control_at_tau1p5.predicted_bias_pct = -8.761552022541675
+ gat_bright_rd2 = ((-0.20321858553002287, 0.6969411650236609), (0.7822246421284429, 0.1520142489612373))
+ gat_bright_rd2_mean_var = 1.0037156981668547
+ -- adjoint_2d
+ lhs = -61.35840661954308
+ rhs = -61.358406619543075
+ relative_difference = 1.1580201881151642e-16
+ -- memory_model
+ stack_MiB = 390.625
+ work_MiB = 8.419208526611328
+ tile_total_MiB = 399.0442085266113
+ tiles_in_4GiB_no_headroom = 10
+ tiles_in_4GiB_25pct_headroom = 7
+ flux_var_only_MiB = 312.5
+ gpu_batched_fft_complex64_MiB = 312.5
+ -- memory_model_M1000
+ stack_MiB = 976.5625
+ work_MiB = 8.419208526611328
+ tile_total_MiB = 984.9817085266113
+ tiles_in_4GiB_no_headroom = 4
+ tiles_in_4GiB_25pct_headroom = 3
+ flux_var_only_MiB = 781.25
+ gpu_batched_fft_complex64_MiB = 781.25
+
+All data files written to: /home/mohammed/Documents/Code/meridian/reference/data
