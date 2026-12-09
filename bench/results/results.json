@@ -1,0 +1,4248 @@
+{
+ "base/mono/s11": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 8.53,
+   "peak_rss_mib": 726.8
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 4.078,
+    "fwhm_raw_px": 4.078,
+    "n_phot_stars": 28
+   },
+   "M1_eta_snr": {
+    "L": 0.803
+   },
+   "M1_faint_flux_bias_pct": {
+    "L": null
+   },
+   "M2_lsb_bias_pct": {
+    "L": -11.28
+   },
+   "M2_blank_sky_offset_sigma": {
+    "L": -0.1729
+   },
+   "M2_bg_block_rms_sigma": {
+    "L": 0.1195
+   },
+   "M4_astrometric_rms_raw_px": 0.0509,
+   "M6_noise_whiteness": {
+    "L": {
+     "z_std": 0.958,
+     "lag1_y": 0.0104,
+     "lag1_x": 0.0104,
+     "box_var_ratio": {
+      "4": 1.113,
+      "8": 1.618
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 4.049,
+    "fwhm_science_px": 2.539,
+    "ellipticity": 0.1009,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 3,
+    "flux_change_pct": {
+     "L": 5.316
+    },
+    "chi2_nu": 1.3544,
+    "lsb_bias_pct": {
+     "L": -13.91
+    }
+   },
+   "wall_time_s": 7.6,
+   "frames_accepted": {
+    "L": 24
+   }
+  },
+  "sha_coadd": "090ca419b0519677"
+ },
+ "base/mono/s12": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 8.94,
+   "peak_rss_mib": 694.8
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.602,
+    "fwhm_raw_px": 3.602,
+    "n_phot_stars": 35
+   },
+   "M1_eta_snr": {
+    "L": 0.8819
+   },
+   "M1_faint_flux_bias_pct": {
+    "L": null
+   },
+   "M2_lsb_bias_pct": {
+    "L": -7.37
+   },
+   "M2_blank_sky_offset_sigma": {
+    "L": -0.1987
+   },
+   "M2_bg_block_rms_sigma": {
+    "L": 0.1235
+   },
+   "M4_astrometric_rms_raw_px": 0.0341,
+   "M6_noise_whiteness": {
+    "L": {
+     "z_std": 0.953,
+     "lag1_y": 0.0147,
+     "lag1_x": 0.0119,
+     "box_var_ratio": {
+      "4": 1.042,
+      "8": 1.493
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.535,
+    "fwhm_science_px": 2.646,
+    "ellipticity": 0.0547,
+    "trough_sigma_bright_median": 0.59,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 5,
+    "flux_change_pct": {
+     "L": 3.346
+    },
+    "chi2_nu": 1.0394,
+    "lsb_bias_pct": {
+     "L": -10.3
+    }
+   },
+   "wall_time_s": 8.1,
+   "frames_accepted": {
+    "L": 24
+   }
+  },
+  "sha_coadd": "006b477a6e59f02a"
+ },
+ "base/mono/s13": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 7.73,
+   "peak_rss_mib": 692.7
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.635,
+    "fwhm_raw_px": 3.635,
+    "n_phot_stars": 44
+   },
+   "M1_eta_snr": {
+    "L": 0.9214
+   },
+   "M1_faint_flux_bias_pct": {
+    "L": null
+   },
+   "M2_lsb_bias_pct": {
+    "L": -6.25
+   },
+   "M2_blank_sky_offset_sigma": {
+    "L": -0.1981
+   },
+   "M2_bg_block_rms_sigma": {
+    "L": 0.1378
+   },
+   "M4_astrometric_rms_raw_px": 0.0416,
+   "M6_noise_whiteness": {
+    "L": {
+     "z_std": 0.946,
+     "lag1_y": 0.0123,
+     "lag1_x": 0.0127,
+     "box_var_ratio": {
+      "4": 1.216,
+      "8": 1.263
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.613,
+    "fwhm_science_px": 2.631,
+    "ellipticity": 0.0614,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 7,
+    "flux_change_pct": {
+     "L": 3.712
+    },
+    "chi2_nu": 1.047,
+    "lsb_bias_pct": {
+     "L": -10.09
+    }
+   },
+   "wall_time_s": 6.8,
+   "frames_accepted": {
+    "L": 24
+   }
+  },
+  "sha_coadd": "f034db6c4a5a4151"
+ },
+ "base/osc/s11": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 18.69,
+   "peak_rss_mib": 2424.6
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.732,
+    "fwhm_raw_px": 3.732,
+    "n_phot_stars": 38
+   },
+   "M1_eta_snr": {
+    "R": 0.8042,
+    "G": 0.8564,
+    "B": 0.968
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": -4.39,
+    "G": -10.07,
+    "B": -5.16
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.136,
+    "G": -0.1872,
+    "B": -0.1285
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1206,
+    "G": 0.1352,
+    "B": 0.1182
+   },
+   "M4_astrometric_rms_raw_px": 0.0629,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.54,
+    "B/G": -1.02
+   },
+   "M5_star_colour_err_pct": 1.672,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 0.953,
+     "lag1_y": 0.0449,
+     "lag1_x": -0.0562,
+     "box_var_ratio": {
+      "4": 1.014,
+      "8": 1.373
+     }
+    },
+    "G": {
+     "z_std": 0.889,
+     "lag1_y": 0.0048,
+     "lag1_x": 0.0025,
+     "box_var_ratio": {
+      "4": 1.127,
+      "8": 2.153
+     }
+    },
+    "B": {
+     "z_std": 0.935,
+     "lag1_y": -0.0,
+     "lag1_x": 0.003,
+     "box_var_ratio": {
+      "4": 1.032,
+      "8": 1.102
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.678,
+    "fwhm_science_px": 2.793,
+    "ellipticity": 0.1031,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 6,
+    "flux_change_pct": {
+     "R": -1.311,
+     "G": 2.193,
+     "B": 4.034
+    },
+    "chi2_nu": 1.7052,
+    "lsb_bias_pct": {
+     "R": -23.36,
+     "G": 8.22,
+     "B": 4.08
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 10,
+     "colour_err_core_pct": 0.8,
+     "colour_err_ring_pct": 0.53,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 6.42
+    }
+   },
+   "wall_time_s": 17.8,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "084a5d22106f16e1"
+ },
+ "base/osc/s12": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 20.24,
+   "peak_rss_mib": 2229.8
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.785,
+    "fwhm_raw_px": 3.785,
+    "n_phot_stars": 34
+   },
+   "M1_eta_snr": {
+    "R": 0.9257,
+    "G": 0.9204,
+    "B": 0.8064
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": -7.71,
+    "G": -11.79,
+    "B": -8.49
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.2202,
+    "G": -0.2641,
+    "B": -0.2145
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1184,
+    "G": 0.1181,
+    "B": 0.1245
+   },
+   "M4_astrometric_rms_raw_px": 0.1075,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.2,
+    "B/G": -1.35
+   },
+   "M5_star_colour_err_pct": 0.745,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 0.95,
+     "lag1_y": -0.0063,
+     "lag1_x": 0.0085,
+     "box_var_ratio": {
+      "4": 1.015,
+      "8": 1.243
+     }
+    },
+    "G": {
+     "z_std": 0.905,
+     "lag1_y": 0.0057,
+     "lag1_x": 0.0147,
+     "box_var_ratio": {
+      "4": 1.042,
+      "8": 1.597
+     }
+    },
+    "B": {
+     "z_std": 0.922,
+     "lag1_y": -0.0041,
+     "lag1_x": 0.019,
+     "box_var_ratio": {
+      "4": 1.095,
+      "8": 1.049
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.785,
+    "fwhm_science_px": 2.985,
+    "ellipticity": 0.0134,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 3,
+    "flux_change_pct": {
+     "R": 3.959,
+     "G": 4.157,
+     "B": -0.357
+    },
+    "chi2_nu": 1.1378,
+    "lsb_bias_pct": {
+     "R": -29.79,
+     "G": 2.94,
+     "B": -1.43
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 3,
+     "colour_err_core_pct": 0.08,
+     "colour_err_ring_pct": 0.5,
+     "dark_ring_permille_median": 0.34,
+     "dark_ring_permille_max": 0.69
+    }
+   },
+   "wall_time_s": 19.4,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "541891680066c17b"
+ },
+ "base/osc/s13": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 22.19,
+   "peak_rss_mib": 2210.4
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.888,
+    "fwhm_raw_px": 3.888,
+    "n_phot_stars": 27
+   },
+   "M1_eta_snr": {
+    "R": 0.7885,
+    "G": 0.8478,
+    "B": 0.9208
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": -0.27,
+    "G": -2.68,
+    "B": -1.88
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.1508,
+    "G": -0.1779,
+    "B": -0.1694
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1113,
+    "G": 0.1132,
+    "B": 0.0981
+   },
+   "M4_astrometric_rms_raw_px": 0.0515,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.4,
+    "B/G": -0.52
+   },
+   "M5_star_colour_err_pct": 1.264,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 0.938,
+     "lag1_y": -0.0046,
+     "lag1_x": 0.0122,
+     "box_var_ratio": {
+      "4": 1.067,
+      "8": 1.395
+     }
+    },
+    "G": {
+     "z_std": 0.92,
+     "lag1_y": -0.0114,
+     "lag1_x": 0.0018,
+     "box_var_ratio": {
+      "4": 1.101,
+      "8": 0.949
+     }
+    },
+    "B": {
+     "z_std": 0.918,
+     "lag1_y": -0.002,
+     "lag1_x": 0.0009,
+     "box_var_ratio": {
+      "4": 1.085,
+      "8": 1.156
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.878,
+    "fwhm_science_px": 2.999,
+    "ellipticity": 0.0322,
+    "trough_sigma_bright_median": 0.31,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 4,
+    "flux_change_pct": {
+     "R": 3.724,
+     "G": 4.074,
+     "B": 3.724
+    },
+    "chi2_nu": 1.2717,
+    "lsb_bias_pct": {
+     "R": -21.47,
+     "G": 9.86,
+     "B": 2.46
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 8,
+     "colour_err_core_pct": 1.28,
+     "colour_err_ring_pct": 0.71,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 2.15
+    }
+   },
+   "wall_time_s": 21.3,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "b0e08638b500d5fa"
+ },
+ "base/osc_bright/s11": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 18.58,
+   "peak_rss_mib": 2299.2
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.847,
+    "fwhm_raw_px": 3.847,
+    "n_phot_stars": 28
+   },
+   "M1_eta_snr": {
+    "R": 0.8188,
+    "G": 0.905,
+    "B": 0.8814
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": -2.74,
+    "G": -7.14,
+    "B": -2.9
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.122,
+    "G": -0.1449,
+    "B": -0.1313
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1624,
+    "G": 0.1344,
+    "B": 0.1238
+   },
+   "M4_astrometric_rms_raw_px": 0.0687,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.79,
+    "B/G": -2.23
+   },
+   "M5_star_colour_err_pct": 1.523,
+   "M5_saturated_halo_colour_err_pct": 5.027,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 0.929,
+     "lag1_y": 0.0073,
+     "lag1_x": 0.0177,
+     "box_var_ratio": {
+      "4": 1.157,
+      "8": 1.428
+     }
+    },
+    "G": {
+     "z_std": 0.894,
+     "lag1_y": 0.0038,
+     "lag1_x": -0.0037,
+     "box_var_ratio": {
+      "4": 0.956,
+      "8": 1.089
+     }
+    },
+    "B": {
+     "z_std": 0.896,
+     "lag1_y": 0.0034,
+     "lag1_x": 0.0121,
+     "box_var_ratio": {
+      "4": 1.129,
+      "8": 1.297
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.678,
+    "fwhm_science_px": 2.75,
+    "ellipticity": 0.107,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 4,
+    "trough_sigma_saturated_median": 0.0,
+    "trough_over_3sigma_saturated_frac": 0.0,
+    "n_saturated": 9,
+    "flux_change_pct": {
+     "R": 1.995,
+     "G": 3.569,
+     "B": 3.507
+    },
+    "chi2_nu": 1.6073,
+    "lsb_bias_pct": {
+     "R": -24.46,
+     "G": 8.22,
+     "B": 1.1
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 7,
+     "colour_err_core_pct": 0.74,
+     "colour_err_ring_pct": 1.48,
+     "dark_ring_permille_median": 0.79,
+     "dark_ring_permille_max": 10.29
+    },
+    "saturated": {
+     "n": 9,
+     "colour_err_core_pct": 8.42,
+     "colour_err_ring_pct": 0.5,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": -0.0
+    }
+   },
+   "wall_time_s": 17.7,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "3c1d7ca9827557e8"
+ },
+ "base/osc_bright/s12": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 15.77,
+   "peak_rss_mib": 2350.5
+  },
+  "metrics_error": "ValueError('operands could not be broadcast together with shapes (44,45) (45,45) ')"
+ },
+ "base/osc_bright/s13": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 17.67,
+   "peak_rss_mib": 2356.0
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.827,
+    "fwhm_raw_px": 3.827,
+    "n_phot_stars": 27
+   },
+   "M1_eta_snr": {
+    "R": 0.7728,
+    "G": 0.767,
+    "B": 0.6495
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": -6.62,
+    "G": -6.92,
+    "B": -6.97
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.1657,
+    "G": -0.2054,
+    "B": -0.1924
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1254,
+    "G": 0.1169,
+    "B": 0.1202
+   },
+   "M4_astrometric_rms_raw_px": 0.0623,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.18,
+    "B/G": 0.02
+   },
+   "M5_star_colour_err_pct": 1.275,
+   "M5_saturated_halo_colour_err_pct": 3.755,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 0.923,
+     "lag1_y": -0.015,
+     "lag1_x": 0.0139,
+     "box_var_ratio": {
+      "4": 0.969,
+      "8": 1.048
+     }
+    },
+    "G": {
+     "z_std": 0.89,
+     "lag1_y": 0.0074,
+     "lag1_x": 0.0008,
+     "box_var_ratio": {
+      "4": 1.181,
+      "8": 1.262
+     }
+    },
+    "B": {
+     "z_std": 0.907,
+     "lag1_y": 0.003,
+     "lag1_x": 0.0097,
+     "box_var_ratio": {
+      "4": 1.06,
+      "8": 1.781
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.827,
+    "fwhm_science_px": 3.141,
+    "ellipticity": 0.1103,
+    "trough_sigma_bright_median": 2.48,
+    "trough_over_3sigma_bright_frac": 0.5,
+    "n_bright": 4,
+    "trough_sigma_saturated_median": 0.0,
+    "trough_over_3sigma_saturated_frac": 0.182,
+    "n_saturated": 11,
+    "flux_change_pct": {
+     "R": 8.117,
+     "G": 5.104,
+     "B": 0.094
+    },
+    "chi2_nu": 2.0878,
+    "lsb_bias_pct": {
+     "R": -30.19,
+     "G": 5.65,
+     "B": -0.82
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 6,
+     "colour_err_core_pct": 0.27,
+     "colour_err_ring_pct": 0.71,
+     "dark_ring_permille_median": 0.49,
+     "dark_ring_permille_max": 11.02
+    },
+    "saturated": {
+     "n": 11,
+     "colour_err_core_pct": 7.91,
+     "colour_err_ring_pct": 2.43,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 30.65
+    }
+   },
+   "wall_time_s": 16.9,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "8aee574982f422a8"
+ },
+ "base/repro": {
+  "identical": true,
+  "first": "090ca419b0519677",
+  "again": "090ca419b0519677"
+ },
+ "new/mono/s11": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 7.87,
+   "peak_rss_mib": 380.1
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 4.078,
+    "fwhm_raw_px": 4.078,
+    "n_phot_stars": 28
+   },
+   "M1_eta_snr": {
+    "L": 0.9121
+   },
+   "M1_faint_flux_bias_pct": {
+    "L": null
+   },
+   "M2_lsb_bias_pct": {
+    "L": -0.36
+   },
+   "M2_blank_sky_offset_sigma": {
+    "L": -0.0228
+   },
+   "M2_bg_block_rms_sigma": {
+    "L": 0.1057
+   },
+   "M4_astrometric_rms_raw_px": 0.0509,
+   "M6_noise_whiteness": {
+    "L": {
+     "z_std": 0.991,
+     "lag1_y": 0.0088,
+     "lag1_x": 0.0099,
+     "box_var_ratio": {
+      "4": 1.016,
+      "8": 1.477
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 4.049,
+    "fwhm_science_px": 2.539,
+    "ellipticity": 0.1022,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 3,
+    "flux_change_pct": {
+     "L": 2.771
+    },
+    "chi2_nu": 1.4331,
+    "lsb_bias_pct": {
+     "L": -2.82
+    }
+   },
+   "wall_time_s": 7.0,
+   "frames_accepted": {
+    "L": 24
+   }
+  },
+  "sha_coadd": "a9d3ddb80d4a27ec"
+ },
+ "new/mono/s12": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 8.48,
+   "peak_rss_mib": 407.8
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.602,
+    "fwhm_raw_px": 3.602,
+    "n_phot_stars": 35
+   },
+   "M1_eta_snr": {
+    "L": 0.9263
+   },
+   "M1_faint_flux_bias_pct": {
+    "L": null
+   },
+   "M2_lsb_bias_pct": {
+    "L": 1.73
+   },
+   "M2_blank_sky_offset_sigma": {
+    "L": -0.0323
+   },
+   "M2_bg_block_rms_sigma": {
+    "L": 0.1222
+   },
+   "M4_astrometric_rms_raw_px": 0.0342,
+   "M6_noise_whiteness": {
+    "L": {
+     "z_std": 0.992,
+     "lag1_y": 0.012,
+     "lag1_x": 0.009,
+     "box_var_ratio": {
+      "4": 0.983,
+      "8": 1.298
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.535,
+    "fwhm_science_px": 2.631,
+    "ellipticity": 0.0548,
+    "trough_sigma_bright_median": 0.77,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 5,
+    "flux_change_pct": {
+     "L": 4.553
+    },
+    "chi2_nu": 1.1238,
+    "lsb_bias_pct": {
+     "L": -1.35
+    }
+   },
+   "wall_time_s": 7.6,
+   "frames_accepted": {
+    "L": 24
+   }
+  },
+  "sha_coadd": "6d8756725ba41032"
+ },
+ "new/mono/s13": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 6.64,
+   "peak_rss_mib": 420.1
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.635,
+    "fwhm_raw_px": 3.635,
+    "n_phot_stars": 44
+   },
+   "M1_eta_snr": {
+    "L": 0.9431
+   },
+   "M1_faint_flux_bias_pct": {
+    "L": null
+   },
+   "M2_lsb_bias_pct": {
+    "L": 5.72
+   },
+   "M2_blank_sky_offset_sigma": {
+    "L": -0.0217
+   },
+   "M2_bg_block_rms_sigma": {
+    "L": 0.12
+   },
+   "M4_astrometric_rms_raw_px": 0.0417,
+   "M6_noise_whiteness": {
+    "L": {
+     "z_std": 1.007,
+     "lag1_y": 0.0086,
+     "lag1_x": 0.009,
+     "box_var_ratio": {
+      "4": 1.135,
+      "8": 1.068
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.613,
+    "fwhm_science_px": 2.631,
+    "ellipticity": 0.0641,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 7,
+    "flux_change_pct": {
+     "L": 4.277
+    },
+    "chi2_nu": 1.1832,
+    "lsb_bias_pct": {
+     "L": 2.51
+    }
+   },
+   "wall_time_s": 5.9,
+   "frames_accepted": {
+    "L": 24
+   }
+  },
+  "sha_coadd": "83229ae303a30b42"
+ },
+ "new/osc/s11": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 15.96,
+   "peak_rss_mib": 1131.4
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.732,
+    "fwhm_raw_px": 3.732,
+    "n_phot_stars": 38
+   },
+   "M1_eta_snr": {
+    "R": 0.8242,
+    "G": 0.7762,
+    "B": 0.8241
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": 0.95,
+    "G": 2.62,
+    "B": 0.93
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.0877,
+    "G": -0.0306,
+    "B": -0.058
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.134,
+    "G": 0.1586,
+    "B": 0.1414
+   },
+   "M4_astrometric_rms_raw_px": 0.0631,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.56,
+    "B/G": -1.71
+   },
+   "M5_star_colour_err_pct": 1.375,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 0.955,
+     "lag1_y": 0.0479,
+     "lag1_x": -0.0551,
+     "box_var_ratio": {
+      "4": 0.982,
+      "8": 1.411
+     }
+    },
+    "G": {
+     "z_std": 0.974,
+     "lag1_y": 0.0054,
+     "lag1_x": 0.0029,
+     "box_var_ratio": {
+      "4": 1.122,
+      "8": 1.52
+     }
+    },
+    "B": {
+     "z_std": 1.003,
+     "lag1_y": 0.0041,
+     "lag1_x": 0.0036,
+     "box_var_ratio": {
+      "4": 1.039,
+      "8": 1.233
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.678,
+    "fwhm_science_px": 2.793,
+    "ellipticity": 0.104,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 6,
+    "flux_change_pct": {
+     "R": -6.246,
+     "G": 1.64,
+     "B": 2.881
+    },
+    "chi2_nu": 1.8215,
+    "lsb_bias_pct": {
+     "R": -1.91,
+     "G": 2.08,
+     "B": 2.14
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 10,
+     "colour_err_core_pct": 0.72,
+     "colour_err_ring_pct": 0.64,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 13.07
+    }
+   },
+   "wall_time_s": 15.2,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "48629c9fe5e17db9"
+ },
+ "new/osc/s12": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 17.35,
+   "peak_rss_mib": 1098.6
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.785,
+    "fwhm_raw_px": 3.785,
+    "n_phot_stars": 34
+   },
+   "M1_eta_snr": {
+    "R": 0.8265,
+    "G": 0.8231,
+    "B": 0.879
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": -2.24,
+    "G": -0.98,
+    "B": -2.83
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.0601,
+    "G": -0.0172,
+    "B": -0.0544
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1562,
+    "G": 0.1653,
+    "B": 0.1795
+   },
+   "M4_astrometric_rms_raw_px": 0.1076,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.01,
+    "B/G": -1.26
+   },
+   "M5_star_colour_err_pct": 0.798,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 1.038,
+     "lag1_y": -0.0006,
+     "lag1_x": 0.0087,
+     "box_var_ratio": {
+      "4": 1.022,
+      "8": 1.833
+     }
+    },
+    "G": {
+     "z_std": 1.001,
+     "lag1_y": 0.0087,
+     "lag1_x": 0.0162,
+     "box_var_ratio": {
+      "4": 1.169,
+      "8": 1.734
+     }
+    },
+    "B": {
+     "z_std": 0.995,
+     "lag1_y": 0.0025,
+     "lag1_x": 0.0276,
+     "box_var_ratio": {
+      "4": 1.249,
+      "8": 1.37
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.785,
+    "fwhm_science_px": 2.985,
+    "ellipticity": 0.0143,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 3,
+    "flux_change_pct": {
+     "R": 3.629,
+     "G": 6.739,
+     "B": 1.606
+    },
+    "chi2_nu": 1.3192,
+    "lsb_bias_pct": {
+     "R": -7.76,
+     "G": -4.96,
+     "B": -5.08
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 3,
+     "colour_err_core_pct": 0.23,
+     "colour_err_ring_pct": 0.23,
+     "dark_ring_permille_median": 0.02,
+     "dark_ring_permille_max": 0.35
+    }
+   },
+   "wall_time_s": 16.5,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "a155fc2ed1c7af43"
+ },
+ "new/osc/s13": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 13.65,
+   "peak_rss_mib": 1096.7
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.888,
+    "fwhm_raw_px": 3.888,
+    "n_phot_stars": 27
+   },
+   "M1_eta_snr": {
+    "R": 0.8307,
+    "G": 0.7848,
+    "B": 0.7319
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": 2.51,
+    "G": 2.97,
+    "B": -1.86
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.085,
+    "G": -0.0813,
+    "B": -0.0684
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1228,
+    "G": 0.135,
+    "B": 0.1773
+   },
+   "M4_astrometric_rms_raw_px": 0.0515,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.13,
+    "B/G": -0.45
+   },
+   "M5_star_colour_err_pct": 1.262,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 1.013,
+     "lag1_y": -0.0019,
+     "lag1_x": 0.0119,
+     "box_var_ratio": {
+      "4": 1.08,
+      "8": 1.161
+     }
+    },
+    "G": {
+     "z_std": 1.0,
+     "lag1_y": -0.015,
+     "lag1_x": -0.001,
+     "box_var_ratio": {
+      "4": 1.252,
+      "8": 1.618
+     }
+    },
+    "B": {
+     "z_std": 0.993,
+     "lag1_y": 0.0093,
+     "lag1_x": 0.0113,
+     "box_var_ratio": {
+      "4": 1.223,
+      "8": 1.757
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.878,
+    "fwhm_science_px": 2.999,
+    "ellipticity": 0.0339,
+    "trough_sigma_bright_median": 0.29,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 4,
+    "flux_change_pct": {
+     "R": 5.088,
+     "G": 7.063,
+     "B": 8.168
+    },
+    "chi2_nu": 1.4352,
+    "lsb_bias_pct": {
+     "R": -4.41,
+     "G": -2.3,
+     "B": -5.61
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 8,
+     "colour_err_core_pct": 1.38,
+     "colour_err_ring_pct": 0.58,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 1.69
+    }
+   },
+   "wall_time_s": 12.8,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "7ff913ee1234ae4e"
+ },
+ "new/osc_bright/s11": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 15.57,
+   "peak_rss_mib": 1090.1
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.847,
+    "fwhm_raw_px": 3.847,
+    "n_phot_stars": 28
+   },
+   "M1_eta_snr": {
+    "R": 0.7523,
+    "G": 0.8586,
+    "B": 0.942
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": 1.0,
+    "G": -3.64,
+    "B": -1.68
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.0554,
+    "G": -0.063,
+    "B": -0.0764
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1567,
+    "G": 0.1338,
+    "B": 0.1191
+   },
+   "M4_astrometric_rms_raw_px": 0.0689,
+   "M5_channel_scale_err_pct": {
+    "R/G": -1.5,
+    "B/G": -2.44
+   },
+   "M5_star_colour_err_pct": 1.828,
+   "M5_saturated_halo_colour_err_pct": 4.827,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 0.999,
+     "lag1_y": 0.0009,
+     "lag1_x": 0.011,
+     "box_var_ratio": {
+      "4": 1.17,
+      "8": 1.541
+     }
+    },
+    "G": {
+     "z_std": 1.004,
+     "lag1_y": -0.0015,
+     "lag1_x": -0.0103,
+     "box_var_ratio": {
+      "4": 1.065,
+      "8": 1.101
+     }
+    },
+    "B": {
+     "z_std": 0.984,
+     "lag1_y": -0.0048,
+     "lag1_x": 0.0083,
+     "box_var_ratio": {
+      "4": 1.008,
+      "8": 0.876
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.678,
+    "fwhm_science_px": 2.75,
+    "ellipticity": 0.0929,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 4,
+    "trough_sigma_saturated_median": 0.0,
+    "trough_over_3sigma_saturated_frac": 0.0,
+    "n_saturated": 9,
+    "flux_change_pct": {
+     "G": 2.943
+    },
+    "chi2_nu": 1.8749,
+    "lsb_bias_pct": {
+     "R": -6.22,
+     "G": -5.34,
+     "B": -4.51
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 7,
+     "colour_err_core_pct": 0.49,
+     "colour_err_ring_pct": 1.96,
+     "dark_ring_permille_median": 0.37,
+     "dark_ring_permille_max": 9.41
+    },
+    "saturated": {
+     "n": 9,
+     "colour_err_core_pct": 8.32,
+     "colour_err_ring_pct": 0.64,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": -0.0
+    }
+   },
+   "wall_time_s": 14.8,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "66d736260bba6405"
+ },
+ "new/osc_bright/s12": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 14.14,
+   "peak_rss_mib": 1191.8
+  },
+  "metrics_error": "ValueError('operands could not be broadcast together with shapes (44,45) (45,45) ')"
+ },
+ "new/osc_bright/s13": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 13.91,
+   "peak_rss_mib": 1242.6
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.837,
+    "fwhm_raw_px": 3.837,
+    "n_phot_stars": 24
+   },
+   "M1_eta_snr": {
+    "R": 0.9163,
+    "G": 0.7793,
+    "B": 0.7003
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": -0.67,
+    "G": 3.37,
+    "B": 0.63
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.0798,
+    "G": -0.0491,
+    "B": -0.0823
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1183,
+    "G": 0.1272,
+    "B": 0.1389
+   },
+   "M4_astrometric_rms_raw_px": 0.0644,
+   "M5_channel_scale_err_pct": {
+    "R/G": 0.1,
+    "B/G": 0.49
+   },
+   "M5_star_colour_err_pct": 1.77,
+   "M5_saturated_halo_colour_err_pct": 4.072,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 0.996,
+     "lag1_y": -0.015,
+     "lag1_x": 0.0111,
+     "box_var_ratio": {
+      "4": 0.919,
+      "8": 1.299
+     }
+    },
+    "G": {
+     "z_std": 1.007,
+     "lag1_y": 0.0124,
+     "lag1_x": 0.0033,
+     "box_var_ratio": {
+      "4": 1.004,
+      "8": 0.734
+     }
+    },
+    "B": {
+     "z_std": 1.022,
+     "lag1_y": 0.0058,
+     "lag1_x": 0.0091,
+     "box_var_ratio": {
+      "4": 1.099,
+      "8": 1.531
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.837,
+    "fwhm_science_px": 3.103,
+    "ellipticity": 0.0265,
+    "trough_sigma_bright_median": 2.26,
+    "trough_over_3sigma_bright_frac": 0.5,
+    "n_bright": 4,
+    "trough_sigma_saturated_median": 0.0,
+    "trough_over_3sigma_saturated_frac": 0.182,
+    "n_saturated": 11,
+    "flux_change_pct": {
+     "R": 9.095,
+     "G": 6.94,
+     "B": 1.707
+    },
+    "chi2_nu": 2.3467,
+    "lsb_bias_pct": {
+     "R": -10.29,
+     "G": -2.12,
+     "B": -2.82
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 6,
+     "colour_err_core_pct": 0.33,
+     "colour_err_ring_pct": 0.45,
+     "dark_ring_permille_median": 0.08,
+     "dark_ring_permille_max": 7.82
+    },
+    "saturated": {
+     "n": 11,
+     "colour_err_core_pct": 8.0,
+     "colour_err_ring_pct": 3.01,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 31.39
+    }
+   },
+   "wall_time_s": 13.1,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "ba6a42533f60491d"
+ },
+ "new/repro": {
+  "identical": true,
+  "first": "a9d3ddb80d4a27ec",
+  "again": "a9d3ddb80d4a27ec"
+ },
+ "shared/osc/s11": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 17.22,
+   "peak_rss_mib": 1093.7
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.732,
+    "fwhm_raw_px": 3.732,
+    "n_phot_stars": 38
+   },
+   "M1_eta_snr": {
+    "R": 0.7969,
+    "G": 0.8215,
+    "B": 0.928
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": 0.07,
+    "G": 2.67,
+    "B": 0.52
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.0655,
+    "G": -0.0294,
+    "B": -0.0511
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1505,
+    "G": 0.159,
+    "B": 0.1392
+   },
+   "M4_astrometric_rms_raw_px": 0.0631,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.56,
+    "B/G": -1.71
+   },
+   "M5_star_colour_err_pct": 1.431,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 0.958,
+     "lag1_y": 0.0527,
+     "lag1_x": -0.0507,
+     "box_var_ratio": {
+      "4": 1.005,
+      "8": 1.696
+     }
+    },
+    "G": {
+     "z_std": 0.975,
+     "lag1_y": 0.0054,
+     "lag1_x": 0.0027,
+     "box_var_ratio": {
+      "4": 1.132,
+      "8": 1.548
+     }
+    },
+    "B": {
+     "z_std": 1.003,
+     "lag1_y": 0.0039,
+     "lag1_x": 0.0034,
+     "box_var_ratio": {
+      "4": 1.049,
+      "8": 1.237
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.678,
+    "fwhm_science_px": 2.793,
+    "ellipticity": 0.104,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 6,
+    "flux_change_pct": {
+     "R": -6.246,
+     "G": 1.739,
+     "B": 2.734
+    },
+    "chi2_nu": 1.8237,
+    "lsb_bias_pct": {
+     "R": -2.95,
+     "G": 2.26,
+     "B": 1.84
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 10,
+     "colour_err_core_pct": 0.69,
+     "colour_err_ring_pct": 0.63,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 12.46
+    }
+   },
+   "wall_time_s": 16.4,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "3d8feea19fbf8c87"
+ },
+ "none/osc/s11": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 17.26,
+   "peak_rss_mib": 1241.9
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.732,
+    "fwhm_raw_px": 3.732,
+    "n_phot_stars": 38
+   },
+   "M1_eta_snr": {
+    "R": 0.8627,
+    "G": 0.8372,
+    "B": 0.862
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": -3.39,
+    "G": -5.37,
+    "B": -2.95
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.112,
+    "G": -0.0449,
+    "B": -0.0704
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.119,
+    "G": 0.1472,
+    "B": 0.1289
+   },
+   "M4_astrometric_rms_raw_px": 0.0629,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.54,
+    "B/G": -1.44
+   },
+   "M5_star_colour_err_pct": 1.479,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 0.947,
+     "lag1_y": 0.0449,
+     "lag1_x": -0.0568,
+     "box_var_ratio": {
+      "4": 1.022,
+      "8": 1.302
+     }
+    },
+    "G": {
+     "z_std": 0.975,
+     "lag1_y": 0.005,
+     "lag1_x": 0.0019,
+     "box_var_ratio": {
+      "4": 1.126,
+      "8": 1.836
+     }
+    },
+    "B": {
+     "z_std": 1.017,
+     "lag1_y": 0.0023,
+     "lag1_x": 0.0016,
+     "box_var_ratio": {
+      "4": 1.018,
+      "8": 1.089
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.678,
+    "fwhm_science_px": 2.793,
+    "ellipticity": 0.1034,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 6,
+    "flux_change_pct": {
+     "R": -6.391,
+     "G": 1.862,
+     "B": 2.533
+    },
+    "chi2_nu": 1.8241,
+    "lsb_bias_pct": {
+     "R": -5.68,
+     "G": -5.73,
+     "B": -1.51
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 10,
+     "colour_err_core_pct": 0.78,
+     "colour_err_ring_pct": 0.63,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 8.93
+    }
+   },
+   "wall_time_s": 16.3,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "889804128a3258f3"
+ },
+ "shared/osc/s12": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 24.83,
+   "peak_rss_mib": 1095.6
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.785,
+    "fwhm_raw_px": 3.785,
+    "n_phot_stars": 34
+   },
+   "M1_eta_snr": {
+    "R": 0.8417,
+    "G": 0.8082,
+    "B": 0.8485
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": -1.46,
+    "G": -5.53,
+    "B": -5.04
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.0697,
+    "G": -0.0488,
+    "B": -0.0535
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1286,
+    "G": 0.1417,
+    "B": 0.1573
+   },
+   "M4_astrometric_rms_raw_px": 0.1074,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.28,
+    "B/G": -1.32
+   },
+   "M5_star_colour_err_pct": 0.743,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 1.04,
+     "lag1_y": -0.006,
+     "lag1_x": 0.0033,
+     "box_var_ratio": {
+      "4": 0.95,
+      "8": 1.282
+     }
+    },
+    "G": {
+     "z_std": 0.991,
+     "lag1_y": 0.0091,
+     "lag1_x": 0.0173,
+     "box_var_ratio": {
+      "4": 1.123,
+      "8": 1.7
+     }
+    },
+    "B": {
+     "z_std": 0.995,
+     "lag1_y": -0.0022,
+     "lag1_x": 0.0233,
+     "box_var_ratio": {
+      "4": 1.139,
+      "8": 1.15
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.785,
+    "fwhm_science_px": 2.985,
+    "ellipticity": 0.0144,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 3,
+    "flux_change_pct": {
+     "R": 3.878,
+     "G": 6.864,
+     "B": 0.743
+    },
+    "chi2_nu": 1.3218,
+    "lsb_bias_pct": {
+     "R": -7.56,
+     "G": -8.99,
+     "B": -7.61
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 3,
+     "colour_err_core_pct": 0.24,
+     "colour_err_ring_pct": 0.65,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 0.38
+    }
+   },
+   "wall_time_s": 23.8,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "ca5762cd6d24076c"
+ },
+ "none/osc/s12": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 23.39,
+   "peak_rss_mib": 1186.2
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.785,
+    "fwhm_raw_px": 3.785,
+    "n_phot_stars": 34
+   },
+   "M1_eta_snr": {
+    "R": 0.8352,
+    "G": 0.8918,
+    "B": 0.8677
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": -1.78,
+    "G": -4.09,
+    "B": -2.98
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.0775,
+    "G": -0.0701,
+    "B": -0.0846
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1298,
+    "G": 0.1282,
+    "B": 0.1362
+   },
+   "M4_astrometric_rms_raw_px": 0.1075,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.2,
+    "B/G": -1.35
+   },
+   "M5_star_colour_err_pct": 0.745,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 1.035,
+     "lag1_y": -0.005,
+     "lag1_x": 0.0045,
+     "box_var_ratio": {
+      "4": 0.966,
+      "8": 1.346
+     }
+    },
+    "G": {
+     "z_std": 0.985,
+     "lag1_y": 0.0044,
+     "lag1_x": 0.0129,
+     "box_var_ratio": {
+      "4": 1.047,
+      "8": 1.535
+     }
+    },
+    "B": {
+     "z_std": 0.993,
+     "lag1_y": -0.0058,
+     "lag1_x": 0.0198,
+     "box_var_ratio": {
+      "4": 1.106,
+      "8": 1.103
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.785,
+    "fwhm_science_px": 2.985,
+    "ellipticity": 0.0147,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 3,
+    "flux_change_pct": {
+     "R": 3.415,
+     "G": 6.606,
+     "B": 0.702
+    },
+    "chi2_nu": 1.3096,
+    "lsb_bias_pct": {
+     "R": -7.48,
+     "G": -7.38,
+     "B": -5.79
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 3,
+     "colour_err_core_pct": 0.09,
+     "colour_err_ring_pct": 0.32,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 0.35
+    }
+   },
+   "wall_time_s": 22.4,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "6c2097196bb4a14c"
+ },
+ "shared/osc/s13": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 21.24,
+   "peak_rss_mib": 1144.2
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.888,
+    "fwhm_raw_px": 3.888,
+    "n_phot_stars": 27
+   },
+   "M1_eta_snr": {
+    "R": 0.7731,
+    "G": 0.8371,
+    "B": 0.8611
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": 0.0,
+    "G": 0.61,
+    "B": 1.28
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.1025,
+    "G": -0.0918,
+    "B": -0.0919
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1315,
+    "G": 0.1312,
+    "B": 0.1097
+   },
+   "M4_astrometric_rms_raw_px": 0.0515,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.14,
+    "B/G": -0.53
+   },
+   "M5_star_colour_err_pct": 1.21,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 1.006,
+     "lag1_y": 0.0011,
+     "lag1_x": 0.0152,
+     "box_var_ratio": {
+      "4": 1.155,
+      "8": 1.528
+     }
+    },
+    "G": {
+     "z_std": 0.998,
+     "lag1_y": -0.0143,
+     "lag1_x": -0.0001,
+     "box_var_ratio": {
+      "4": 1.112,
+      "8": 0.919
+     }
+    },
+    "B": {
+     "z_std": 0.987,
+     "lag1_y": -0.0001,
+     "lag1_x": 0.0018,
+     "box_var_ratio": {
+      "4": 1.146,
+      "8": 0.98
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.878,
+    "fwhm_science_px": 2.999,
+    "ellipticity": 0.034,
+    "trough_sigma_bright_median": 0.38,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 4,
+    "flux_change_pct": {
+     "R": 4.875,
+     "G": 7.161,
+     "B": 7.743
+    },
+    "chi2_nu": 1.4226,
+    "lsb_bias_pct": {
+     "R": -6.66,
+     "G": -4.72,
+     "B": -3.25
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 8,
+     "colour_err_core_pct": 1.26,
+     "colour_err_ring_pct": 0.87,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 1.81
+    }
+   },
+   "wall_time_s": 20.1,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "2256b4dad3aca23f"
+ },
+ "none/osc/s13": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 22.69,
+   "peak_rss_mib": 1090.8
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.888,
+    "fwhm_raw_px": 3.888,
+    "n_phot_stars": 27
+   },
+   "M1_eta_snr": {
+    "R": 0.861,
+    "G": 0.8334,
+    "B": 0.8941
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": 2.51,
+    "G": 1.86,
+    "B": 1.78
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.0773,
+    "G": -0.0709,
+    "B": -0.0846
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.124,
+    "G": 0.1275,
+    "B": 0.1085
+   },
+   "M4_astrometric_rms_raw_px": 0.0515,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.13,
+    "B/G": -0.51
+   },
+   "M5_star_colour_err_pct": 1.342,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 1.018,
+     "lag1_y": -0.0012,
+     "lag1_x": 0.0109,
+     "box_var_ratio": {
+      "4": 1.058,
+      "8": 1.321
+     }
+    },
+    "G": {
+     "z_std": 0.999,
+     "lag1_y": -0.0157,
+     "lag1_x": -0.0016,
+     "box_var_ratio": {
+      "4": 1.135,
+      "8": 1.081
+     }
+    },
+    "B": {
+     "z_std": 0.993,
+     "lag1_y": -0.0003,
+     "lag1_x": 0.0014,
+     "box_var_ratio": {
+      "4": 1.098,
+      "8": 1.071
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.878,
+    "fwhm_science_px": 2.999,
+    "ellipticity": 0.0333,
+    "trough_sigma_bright_median": 0.33,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 4,
+    "flux_change_pct": {
+     "R": 5.181,
+     "G": 7.287,
+     "B": 7.793
+    },
+    "chi2_nu": 1.445,
+    "lsb_bias_pct": {
+     "R": -4.32,
+     "G": -3.43,
+     "B": -2.78
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 8,
+     "colour_err_core_pct": 1.31,
+     "colour_err_ring_pct": 0.87,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 1.56
+    }
+   },
+   "wall_time_s": 21.5,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "c76b3d26de694ebe"
+ },
+ "shared/mono/s11": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 9.79,
+   "peak_rss_mib": 391.7
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 4.078,
+    "fwhm_raw_px": 4.078,
+    "n_phot_stars": 28
+   },
+   "M1_eta_snr": {
+    "L": 0.9121
+   },
+   "M1_faint_flux_bias_pct": {
+    "L": null
+   },
+   "M2_lsb_bias_pct": {
+    "L": -0.36
+   },
+   "M2_blank_sky_offset_sigma": {
+    "L": -0.0228
+   },
+   "M2_bg_block_rms_sigma": {
+    "L": 0.1057
+   },
+   "M4_astrometric_rms_raw_px": 0.0509,
+   "M6_noise_whiteness": {
+    "L": {
+     "z_std": 0.991,
+     "lag1_y": 0.0088,
+     "lag1_x": 0.0099,
+     "box_var_ratio": {
+      "4": 1.016,
+      "8": 1.477
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 4.049,
+    "fwhm_science_px": 2.539,
+    "ellipticity": 0.1022,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 3,
+    "flux_change_pct": {
+     "L": 2.771
+    },
+    "chi2_nu": 1.4331,
+    "lsb_bias_pct": {
+     "L": -2.82
+    }
+   },
+   "wall_time_s": 8.6,
+   "frames_accepted": {
+    "L": 24
+   }
+  },
+  "sha_coadd": "a9d3ddb80d4a27ec"
+ },
+ "none/mono/s11": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 11.31,
+   "peak_rss_mib": 386.6
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 4.078,
+    "fwhm_raw_px": 4.078,
+    "n_phot_stars": 28
+   },
+   "M1_eta_snr": {
+    "L": 0.8799
+   },
+   "M1_faint_flux_bias_pct": {
+    "L": null
+   },
+   "M2_lsb_bias_pct": {
+    "L": 0.0
+   },
+   "M2_blank_sky_offset_sigma": {
+    "L": -0.0348
+   },
+   "M2_bg_block_rms_sigma": {
+    "L": 0.1027
+   },
+   "M4_astrometric_rms_raw_px": 0.0509,
+   "M6_noise_whiteness": {
+    "L": {
+     "z_std": 0.997,
+     "lag1_y": 0.008,
+     "lag1_x": 0.009,
+     "box_var_ratio": {
+      "4": 1.015,
+      "8": 1.452
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 4.049,
+    "fwhm_science_px": 2.539,
+    "ellipticity": 0.1021,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 3,
+    "flux_change_pct": {
+     "L": 2.76
+    },
+    "chi2_nu": 1.4458,
+    "lsb_bias_pct": {
+     "L": -2.47
+    }
+   },
+   "wall_time_s": 10.0,
+   "frames_accepted": {
+    "L": 24
+   }
+  },
+  "sha_coadd": "d0ba5fd9c9c93686"
+ },
+ "shared/mono/s12": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 11.58,
+   "peak_rss_mib": 399.7
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.602,
+    "fwhm_raw_px": 3.602,
+    "n_phot_stars": 35
+   },
+   "M1_eta_snr": {
+    "L": 0.9263
+   },
+   "M1_faint_flux_bias_pct": {
+    "L": null
+   },
+   "M2_lsb_bias_pct": {
+    "L": 1.73
+   },
+   "M2_blank_sky_offset_sigma": {
+    "L": -0.0323
+   },
+   "M2_bg_block_rms_sigma": {
+    "L": 0.1222
+   },
+   "M4_astrometric_rms_raw_px": 0.0342,
+   "M6_noise_whiteness": {
+    "L": {
+     "z_std": 0.992,
+     "lag1_y": 0.012,
+     "lag1_x": 0.009,
+     "box_var_ratio": {
+      "4": 0.983,
+      "8": 1.298
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.535,
+    "fwhm_science_px": 2.631,
+    "ellipticity": 0.0548,
+    "trough_sigma_bright_median": 0.77,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 5,
+    "flux_change_pct": {
+     "L": 4.553
+    },
+    "chi2_nu": 1.1238,
+    "lsb_bias_pct": {
+     "L": -1.35
+    }
+   },
+   "wall_time_s": 10.4,
+   "frames_accepted": {
+    "L": 24
+   }
+  },
+  "sha_coadd": "6d8756725ba41032"
+ },
+ "none/mono/s12": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 10.21,
+   "peak_rss_mib": 418.9
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.602,
+    "fwhm_raw_px": 3.602,
+    "n_phot_stars": 35
+   },
+   "M1_eta_snr": {
+    "L": 0.9005
+   },
+   "M1_faint_flux_bias_pct": {
+    "L": null
+   },
+   "M2_lsb_bias_pct": {
+    "L": 2.48
+   },
+   "M2_blank_sky_offset_sigma": {
+    "L": -0.0344
+   },
+   "M2_bg_block_rms_sigma": {
+    "L": 0.1193
+   },
+   "M4_astrometric_rms_raw_px": 0.0342,
+   "M6_noise_whiteness": {
+    "L": {
+     "z_std": 0.993,
+     "lag1_y": 0.0112,
+     "lag1_x": 0.0082,
+     "box_var_ratio": {
+      "4": 0.954,
+      "8": 1.186
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.535,
+    "fwhm_science_px": 2.631,
+    "ellipticity": 0.0566,
+    "trough_sigma_bright_median": 0.77,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 5,
+    "flux_change_pct": {
+     "L": 4.535
+    },
+    "chi2_nu": 1.1258,
+    "lsb_bias_pct": {
+     "L": -0.59
+    }
+   },
+   "wall_time_s": 9.1,
+   "frames_accepted": {
+    "L": 24
+   }
+  },
+  "sha_coadd": "bef624fbb1203533"
+ },
+ "shared/mono/s13": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 9.53,
+   "peak_rss_mib": 423.2
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.635,
+    "fwhm_raw_px": 3.635,
+    "n_phot_stars": 44
+   },
+   "M1_eta_snr": {
+    "L": 0.9431
+   },
+   "M1_faint_flux_bias_pct": {
+    "L": null
+   },
+   "M2_lsb_bias_pct": {
+    "L": 5.72
+   },
+   "M2_blank_sky_offset_sigma": {
+    "L": -0.0217
+   },
+   "M2_bg_block_rms_sigma": {
+    "L": 0.12
+   },
+   "M4_astrometric_rms_raw_px": 0.0417,
+   "M6_noise_whiteness": {
+    "L": {
+     "z_std": 1.007,
+     "lag1_y": 0.0086,
+     "lag1_x": 0.009,
+     "box_var_ratio": {
+      "4": 1.135,
+      "8": 1.068
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.613,
+    "fwhm_science_px": 2.631,
+    "ellipticity": 0.0641,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 7,
+    "flux_change_pct": {
+     "L": 4.277
+    },
+    "chi2_nu": 1.1832,
+    "lsb_bias_pct": {
+     "L": 2.51
+    }
+   },
+   "wall_time_s": 8.2,
+   "frames_accepted": {
+    "L": 24
+   }
+  },
+  "sha_coadd": "83229ae303a30b42"
+ },
+ "none/mono/s13": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 9.66,
+   "peak_rss_mib": 388.8
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.635,
+    "fwhm_raw_px": 3.635,
+    "n_phot_stars": 44
+   },
+   "M1_eta_snr": {
+    "L": 1.0334
+   },
+   "M1_faint_flux_bias_pct": {
+    "L": null
+   },
+   "M2_lsb_bias_pct": {
+    "L": 4.95
+   },
+   "M2_blank_sky_offset_sigma": {
+    "L": -0.005
+   },
+   "M2_bg_block_rms_sigma": {
+    "L": 0.1125
+   },
+   "M4_astrometric_rms_raw_px": 0.0416,
+   "M6_noise_whiteness": {
+    "L": {
+     "z_std": 0.993,
+     "lag1_y": 0.0075,
+     "lag1_x": 0.0076,
+     "box_var_ratio": {
+      "4": 1.142,
+      "8": 0.992
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.613,
+    "fwhm_science_px": 2.631,
+    "ellipticity": 0.0651,
+    "trough_sigma_bright_median": 0.02,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 7,
+    "flux_change_pct": {
+     "L": 4.416
+    },
+    "chi2_nu": 1.1508,
+    "lsb_bias_pct": {
+     "L": 1.33
+    }
+   },
+   "wall_time_s": 8.5,
+   "frames_accepted": {
+    "L": 24
+   }
+  },
+  "sha_coadd": "065002929318c3bb"
+ },
+ "shared/repro": {
+  "identical": true,
+  "first": "3d8feea19fbf8c87",
+  "again": "3d8feea19fbf8c87"
+ },
+ "none/repro": {
+  "identical": true,
+  "first": "889804128a3258f3",
+  "again": "889804128a3258f3"
+ },
+ "s32/osc/s11": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 15.69,
+   "peak_rss_mib": 1230.8
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.732,
+    "fwhm_raw_px": 3.732,
+    "n_phot_stars": 38
+   },
+   "M1_eta_snr": {
+    "R": 0.8627,
+    "G": 0.8372,
+    "B": 0.862
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": -3.39,
+    "G": -5.37,
+    "B": -2.95
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.112,
+    "G": -0.0449,
+    "B": -0.0704
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.119,
+    "G": 0.1472,
+    "B": 0.1289
+   },
+   "M4_astrometric_rms_raw_px": 0.0629,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.54,
+    "B/G": -1.44
+   },
+   "M5_star_colour_err_pct": 1.479,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 0.947,
+     "lag1_y": 0.0449,
+     "lag1_x": -0.0568,
+     "box_var_ratio": {
+      "4": 1.022,
+      "8": 1.302
+     }
+    },
+    "G": {
+     "z_std": 0.975,
+     "lag1_y": 0.005,
+     "lag1_x": 0.0019,
+     "box_var_ratio": {
+      "4": 1.126,
+      "8": 1.836
+     }
+    },
+    "B": {
+     "z_std": 1.017,
+     "lag1_y": 0.0023,
+     "lag1_x": 0.0016,
+     "box_var_ratio": {
+      "4": 1.018,
+      "8": 1.089
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.678,
+    "fwhm_science_px": 2.793,
+    "ellipticity": 0.1034,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 6,
+    "flux_change_pct": {
+     "R": -6.335,
+     "G": 1.89,
+     "B": 2.543
+    },
+    "chi2_nu": 1.8241,
+    "lsb_bias_pct": {
+     "R": -6.19,
+     "G": -5.69,
+     "B": -1.08
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 10,
+     "colour_err_core_pct": 0.78,
+     "colour_err_ring_pct": 0.59,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 8.82
+    }
+   },
+   "wall_time_s": 14.8,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "889804128a3258f3"
+ },
+ "cap20/osc/s11": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 15.47,
+   "peak_rss_mib": 1189.1
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.732,
+    "fwhm_raw_px": 3.732,
+    "n_phot_stars": 38
+   },
+   "M1_eta_snr": {
+    "R": 0.8703,
+    "G": 0.8425,
+    "B": 0.8694
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": -5.09,
+    "G": 0.13,
+    "B": -0.22
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.1059,
+    "G": -0.0517,
+    "B": -0.0488
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1315,
+    "G": 0.1401,
+    "B": 0.139
+   },
+   "M4_astrometric_rms_raw_px": 0.063,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.53,
+    "B/G": -1.74
+   },
+   "M5_star_colour_err_pct": 1.391,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 0.948,
+     "lag1_y": 0.0478,
+     "lag1_x": -0.0539,
+     "box_var_ratio": {
+      "4": 1.018,
+      "8": 1.563
+     }
+    },
+    "G": {
+     "z_std": 0.972,
+     "lag1_y": 0.0037,
+     "lag1_x": 0.0008,
+     "box_var_ratio": {
+      "4": 1.245,
+      "8": 1.625
+     }
+    },
+    "B": {
+     "z_std": 1.007,
+     "lag1_y": 0.0051,
+     "lag1_x": 0.004,
+     "box_var_ratio": {
+      "4": 1.085,
+      "8": 1.383
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.678,
+    "fwhm_science_px": 2.793,
+    "ellipticity": 0.1035,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 6,
+    "flux_change_pct": {
+     "R": -6.279,
+     "G": 2.335,
+     "B": 1.99
+    },
+    "chi2_nu": 1.8137,
+    "lsb_bias_pct": {
+     "R": -7.55,
+     "G": -0.25,
+     "B": 1.22
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 10,
+     "colour_err_core_pct": 0.71,
+     "colour_err_ring_pct": 0.58,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 9.92
+    }
+   },
+   "wall_time_s": 14.6,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "33a8d8b6bb640b4d"
+ },
+ "s32/osc/s12": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 16.76,
+   "peak_rss_mib": 1053.8
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.785,
+    "fwhm_raw_px": 3.785,
+    "n_phot_stars": 34
+   },
+   "M1_eta_snr": {
+    "R": 0.7442,
+    "G": 0.7031,
+    "B": 0.8932
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": 0.85,
+    "G": -3.8,
+    "B": -2.76
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.0397,
+    "G": -0.026,
+    "B": -0.0822
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1961,
+    "G": 0.1894,
+    "B": 0.1185
+   },
+   "M4_astrometric_rms_raw_px": 0.1075,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.12,
+    "B/G": -1.42
+   },
+   "M5_star_colour_err_pct": 0.672,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 1.051,
+     "lag1_y": 0.0076,
+     "lag1_x": 0.0153,
+     "box_var_ratio": {
+      "4": 1.058,
+      "8": 1.53
+     }
+    },
+    "G": {
+     "z_std": 1.002,
+     "lag1_y": 0.0198,
+     "lag1_x": 0.0272,
+     "box_var_ratio": {
+      "4": 1.293,
+      "8": 2.363
+     }
+    },
+    "B": {
+     "z_std": 0.999,
+     "lag1_y": -0.0084,
+     "lag1_x": 0.0175,
+     "box_var_ratio": {
+      "4": 1.121,
+      "8": 1.198
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.785,
+    "fwhm_science_px": 2.985,
+    "ellipticity": 0.0142,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 3,
+    "flux_change_pct": {
+     "R": 2.951,
+     "G": 6.671,
+     "B": 0.716
+    },
+    "chi2_nu": 1.3229,
+    "lsb_bias_pct": {
+     "R": -4.9,
+     "G": -7.45,
+     "B": -4.93
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 3,
+     "colour_err_core_pct": 0.06,
+     "colour_err_ring_pct": 0.12,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 0.39
+    }
+   },
+   "wall_time_s": 15.9,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "d6cbb2309d53c07a"
+ },
+ "cap20/osc/s12": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 16.31,
+   "peak_rss_mib": 1044.1
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.785,
+    "fwhm_raw_px": 3.785,
+    "n_phot_stars": 34
+   },
+   "M1_eta_snr": {
+    "R": 0.8417,
+    "G": 0.8082,
+    "B": 0.8485
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": -1.46,
+    "G": -5.53,
+    "B": -5.04
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.0697,
+    "G": -0.0488,
+    "B": -0.0535
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1286,
+    "G": 0.1417,
+    "B": 0.1573
+   },
+   "M4_astrometric_rms_raw_px": 0.1074,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.28,
+    "B/G": -1.32
+   },
+   "M5_star_colour_err_pct": 0.743,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 1.04,
+     "lag1_y": -0.006,
+     "lag1_x": 0.0033,
+     "box_var_ratio": {
+      "4": 0.95,
+      "8": 1.282
+     }
+    },
+    "G": {
+     "z_std": 0.991,
+     "lag1_y": 0.0091,
+     "lag1_x": 0.0173,
+     "box_var_ratio": {
+      "4": 1.123,
+      "8": 1.7
+     }
+    },
+    "B": {
+     "z_std": 0.995,
+     "lag1_y": -0.0022,
+     "lag1_x": 0.0233,
+     "box_var_ratio": {
+      "4": 1.139,
+      "8": 1.15
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.785,
+    "fwhm_science_px": 2.985,
+    "ellipticity": 0.0144,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 3,
+    "flux_change_pct": {
+     "R": 3.977,
+     "G": 6.818,
+     "B": 1.252
+    },
+    "chi2_nu": 1.3218,
+    "lsb_bias_pct": {
+     "R": -7.86,
+     "G": -8.92,
+     "B": -7.79
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 3,
+     "colour_err_core_pct": 0.24,
+     "colour_err_ring_pct": 0.72,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 0.38
+    }
+   },
+   "wall_time_s": 15.6,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "ca5762cd6d24076c"
+ },
+ "s32/osc/s13": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 13.42,
+   "peak_rss_mib": 1005.0
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.888,
+    "fwhm_raw_px": 3.888,
+    "n_phot_stars": 27
+   },
+   "M1_eta_snr": {
+    "R": 0.8456,
+    "G": 0.7968,
+    "B": 0.8136
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": 2.14,
+    "G": 1.39,
+    "B": 1.34
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.0725,
+    "G": -0.094,
+    "B": -0.1041
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1266,
+    "G": 0.1284,
+    "B": 0.1087
+   },
+   "M4_astrometric_rms_raw_px": 0.0515,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.13,
+    "B/G": -0.53
+   },
+   "M5_star_colour_err_pct": 1.342,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 1.008,
+     "lag1_y": -0.0017,
+     "lag1_x": 0.0122,
+     "box_var_ratio": {
+      "4": 1.106,
+      "8": 1.3
+     }
+    },
+    "G": {
+     "z_std": 0.998,
+     "lag1_y": -0.0154,
+     "lag1_x": -0.0013,
+     "box_var_ratio": {
+      "4": 1.139,
+      "8": 1.072
+     }
+    },
+    "B": {
+     "z_std": 0.992,
+     "lag1_y": -0.0004,
+     "lag1_x": 0.0015,
+     "box_var_ratio": {
+      "4": 1.101,
+      "8": 1.058
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.878,
+    "fwhm_science_px": 2.999,
+    "ellipticity": 0.0332,
+    "trough_sigma_bright_median": 0.36,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 4,
+    "flux_change_pct": {
+     "R": 5.188,
+     "G": 7.054,
+     "B": 7.539
+    },
+    "chi2_nu": 1.429,
+    "lsb_bias_pct": {
+     "R": -4.59,
+     "G": -3.81,
+     "B": -3.01
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 8,
+     "colour_err_core_pct": 1.35,
+     "colour_err_ring_pct": 0.88,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 1.95
+    }
+   },
+   "wall_time_s": 12.7,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "fef77dcc2cbe7086"
+ },
+ "cap20/osc/s13": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 13.61,
+   "peak_rss_mib": 1073.6
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.888,
+    "fwhm_raw_px": 3.888,
+    "n_phot_stars": 27
+   },
+   "M1_eta_snr": {
+    "R": 0.8579,
+    "G": 0.8181,
+    "B": 0.7762
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": 2.48,
+    "G": 2.14,
+    "B": -2.87
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.096,
+    "G": -0.0806,
+    "B": -0.0804
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1219,
+    "G": 0.1293,
+    "B": 0.1391
+   },
+   "M4_astrometric_rms_raw_px": 0.0515,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.12,
+    "B/G": -0.58
+   },
+   "M5_star_colour_err_pct": 1.305,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 1.018,
+     "lag1_y": -0.0022,
+     "lag1_x": 0.0115,
+     "box_var_ratio": {
+      "4": 1.071,
+      "8": 1.158
+     }
+    },
+    "G": {
+     "z_std": 1.0,
+     "lag1_y": -0.0161,
+     "lag1_x": -0.002,
+     "box_var_ratio": {
+      "4": 1.168,
+      "8": 1.049
+     }
+    },
+    "B": {
+     "z_std": 0.985,
+     "lag1_y": 0.0029,
+     "lag1_x": 0.0051,
+     "box_var_ratio": {
+      "4": 1.247,
+      "8": 1.012
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.878,
+    "fwhm_science_px": 2.999,
+    "ellipticity": 0.0334,
+    "trough_sigma_bright_median": 0.32,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 4,
+    "flux_change_pct": {
+     "R": 5.156,
+     "G": 7.244,
+     "B": 7.577
+    },
+    "chi2_nu": 1.4324,
+    "lsb_bias_pct": {
+     "R": -4.38,
+     "G": -3.37,
+     "B": -6.66
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 8,
+     "colour_err_core_pct": 1.27,
+     "colour_err_ring_pct": 0.68,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 1.91
+    }
+   },
+   "wall_time_s": 12.8,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "78ca3adaae348fcb"
+ },
+ "s32/repro": {
+  "identical": true,
+  "first": "889804128a3258f3",
+  "again": "889804128a3258f3"
+ },
+ "cap20/repro": {
+  "identical": true,
+  "first": "33a8d8b6bb640b4d",
+  "again": "33a8d8b6bb640b4d"
+ },
+ "final/mono/s11": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 8.1,
+   "peak_rss_mib": 401.6
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 4.078,
+    "fwhm_raw_px": 4.078,
+    "n_phot_stars": 28
+   },
+   "M1_eta_snr": {
+    "L": 0.9121
+   },
+   "M1_faint_flux_bias_pct": {
+    "L": null
+   },
+   "M2_lsb_bias_pct": {
+    "L": -0.36
+   },
+   "M2_blank_sky_offset_sigma": {
+    "L": -0.0228
+   },
+   "M2_bg_block_rms_sigma": {
+    "L": 0.1057
+   },
+   "M4_astrometric_rms_raw_px": 0.0509,
+   "M6_noise_whiteness": {
+    "L": {
+     "z_std": 0.991,
+     "lag1_y": 0.0088,
+     "lag1_x": 0.0099,
+     "box_var_ratio": {
+      "4": 1.016,
+      "8": 1.477
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 4.049,
+    "fwhm_science_px": 2.539,
+    "ellipticity": 0.1022,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 3,
+    "flux_change_pct": {
+     "L": 2.771
+    },
+    "chi2_nu": 1.4331,
+    "lsb_bias_pct": {
+     "L": -2.82
+    }
+   },
+   "wall_time_s": 7.2,
+   "frames_accepted": {
+    "L": 24
+   }
+  },
+  "sha_coadd": "a9d3ddb80d4a27ec"
+ },
+ "final/mono/s12": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 8.28,
+   "peak_rss_mib": 394.6
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.602,
+    "fwhm_raw_px": 3.602,
+    "n_phot_stars": 35
+   },
+   "M1_eta_snr": {
+    "L": 0.9263
+   },
+   "M1_faint_flux_bias_pct": {
+    "L": null
+   },
+   "M2_lsb_bias_pct": {
+    "L": 1.73
+   },
+   "M2_blank_sky_offset_sigma": {
+    "L": -0.0323
+   },
+   "M2_bg_block_rms_sigma": {
+    "L": 0.1222
+   },
+   "M4_astrometric_rms_raw_px": 0.0342,
+   "M6_noise_whiteness": {
+    "L": {
+     "z_std": 0.992,
+     "lag1_y": 0.012,
+     "lag1_x": 0.009,
+     "box_var_ratio": {
+      "4": 0.983,
+      "8": 1.298
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.535,
+    "fwhm_science_px": 2.631,
+    "ellipticity": 0.0548,
+    "trough_sigma_bright_median": 0.77,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 5,
+    "flux_change_pct": {
+     "L": 4.553
+    },
+    "chi2_nu": 1.1238,
+    "lsb_bias_pct": {
+     "L": -1.35
+    }
+   },
+   "wall_time_s": 7.4,
+   "frames_accepted": {
+    "L": 24
+   }
+  },
+  "sha_coadd": "6d8756725ba41032"
+ },
+ "final/mono/s13": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 6.87,
+   "peak_rss_mib": 380.7
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.635,
+    "fwhm_raw_px": 3.635,
+    "n_phot_stars": 44
+   },
+   "M1_eta_snr": {
+    "L": 0.9431
+   },
+   "M1_faint_flux_bias_pct": {
+    "L": null
+   },
+   "M2_lsb_bias_pct": {
+    "L": 5.72
+   },
+   "M2_blank_sky_offset_sigma": {
+    "L": -0.0217
+   },
+   "M2_bg_block_rms_sigma": {
+    "L": 0.12
+   },
+   "M4_astrometric_rms_raw_px": 0.0417,
+   "M6_noise_whiteness": {
+    "L": {
+     "z_std": 1.007,
+     "lag1_y": 0.0086,
+     "lag1_x": 0.009,
+     "box_var_ratio": {
+      "4": 1.135,
+      "8": 1.068
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.613,
+    "fwhm_science_px": 2.631,
+    "ellipticity": 0.0641,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 7,
+    "flux_change_pct": {
+     "L": 4.277
+    },
+    "chi2_nu": 1.1832,
+    "lsb_bias_pct": {
+     "L": 2.51
+    }
+   },
+   "wall_time_s": 6.1,
+   "frames_accepted": {
+    "L": 24
+   }
+  },
+  "sha_coadd": "83229ae303a30b42"
+ },
+ "final/osc/s11": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 15.49,
+   "peak_rss_mib": 1176.5
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.732,
+    "fwhm_raw_px": 3.732,
+    "n_phot_stars": 38
+   },
+   "M1_eta_snr": {
+    "R": 0.7969,
+    "G": 0.8215,
+    "B": 0.928
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": 0.07,
+    "G": 2.67,
+    "B": 0.52
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.0655,
+    "G": -0.0294,
+    "B": -0.0511
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1505,
+    "G": 0.159,
+    "B": 0.1392
+   },
+   "M4_astrometric_rms_raw_px": 0.0631,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.56,
+    "B/G": -1.71
+   },
+   "M5_star_colour_err_pct": 1.431,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 0.958,
+     "lag1_y": 0.0527,
+     "lag1_x": -0.0507,
+     "box_var_ratio": {
+      "4": 1.005,
+      "8": 1.696
+     }
+    },
+    "G": {
+     "z_std": 0.975,
+     "lag1_y": 0.0054,
+     "lag1_x": 0.0027,
+     "box_var_ratio": {
+      "4": 1.132,
+      "8": 1.548
+     }
+    },
+    "B": {
+     "z_std": 1.003,
+     "lag1_y": 0.0039,
+     "lag1_x": 0.0034,
+     "box_var_ratio": {
+      "4": 1.049,
+      "8": 1.237
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.678,
+    "fwhm_science_px": 2.793,
+    "ellipticity": 0.104,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 6,
+    "flux_change_pct": {
+     "R": -6.217,
+     "G": 1.761,
+     "B": 2.789
+    },
+    "chi2_nu": 1.8237,
+    "lsb_bias_pct": {
+     "R": -3.12,
+     "G": 2.27,
+     "B": 2.09
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 10,
+     "colour_err_core_pct": 0.71,
+     "colour_err_ring_pct": 0.59,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 12.47
+    }
+   },
+   "wall_time_s": 14.6,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "3d8feea19fbf8c87"
+ },
+ "final/osc/s12": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 16.91,
+   "peak_rss_mib": 1052.3
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.785,
+    "fwhm_raw_px": 3.785,
+    "n_phot_stars": 34
+   },
+   "M1_eta_snr": {
+    "R": 0.8417,
+    "G": 0.8082,
+    "B": 0.8485
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": -1.46,
+    "G": -5.53,
+    "B": -5.04
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.0697,
+    "G": -0.0488,
+    "B": -0.0535
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1286,
+    "G": 0.1417,
+    "B": 0.1573
+   },
+   "M4_astrometric_rms_raw_px": 0.1074,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.28,
+    "B/G": -1.32
+   },
+   "M5_star_colour_err_pct": 0.743,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 1.04,
+     "lag1_y": -0.006,
+     "lag1_x": 0.0033,
+     "box_var_ratio": {
+      "4": 0.95,
+      "8": 1.282
+     }
+    },
+    "G": {
+     "z_std": 0.991,
+     "lag1_y": 0.0091,
+     "lag1_x": 0.0173,
+     "box_var_ratio": {
+      "4": 1.123,
+      "8": 1.7
+     }
+    },
+    "B": {
+     "z_std": 0.995,
+     "lag1_y": -0.0022,
+     "lag1_x": 0.0233,
+     "box_var_ratio": {
+      "4": 1.139,
+      "8": 1.15
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.785,
+    "fwhm_science_px": 2.985,
+    "ellipticity": 0.0144,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 3,
+    "flux_change_pct": {
+     "R": 3.977,
+     "G": 6.818,
+     "B": 1.252
+    },
+    "chi2_nu": 1.3218,
+    "lsb_bias_pct": {
+     "R": -7.86,
+     "G": -8.92,
+     "B": -7.79
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 3,
+     "colour_err_core_pct": 0.24,
+     "colour_err_ring_pct": 0.72,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 0.38
+    }
+   },
+   "wall_time_s": 16.0,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "ca5762cd6d24076c"
+ },
+ "final/osc/s13": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 13.2,
+   "peak_rss_mib": 1152.2
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.888,
+    "fwhm_raw_px": 3.888,
+    "n_phot_stars": 27
+   },
+   "M1_eta_snr": {
+    "R": 0.7731,
+    "G": 0.8371,
+    "B": 0.8611
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": 0.0,
+    "G": 0.61,
+    "B": 1.28
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.1025,
+    "G": -0.0918,
+    "B": -0.0919
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1315,
+    "G": 0.1312,
+    "B": 0.1097
+   },
+   "M4_astrometric_rms_raw_px": 0.0515,
+   "M5_channel_scale_err_pct": {
+    "R/G": -0.14,
+    "B/G": -0.53
+   },
+   "M5_star_colour_err_pct": 1.21,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 1.006,
+     "lag1_y": 0.0011,
+     "lag1_x": 0.0152,
+     "box_var_ratio": {
+      "4": 1.155,
+      "8": 1.528
+     }
+    },
+    "G": {
+     "z_std": 0.998,
+     "lag1_y": -0.0143,
+     "lag1_x": -0.0001,
+     "box_var_ratio": {
+      "4": 1.112,
+      "8": 0.919
+     }
+    },
+    "B": {
+     "z_std": 0.987,
+     "lag1_y": -0.0001,
+     "lag1_x": 0.0018,
+     "box_var_ratio": {
+      "4": 1.146,
+      "8": 0.98
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.878,
+    "fwhm_science_px": 2.999,
+    "ellipticity": 0.034,
+    "trough_sigma_bright_median": 0.38,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 4,
+    "flux_change_pct": {
+     "R": 4.899,
+     "G": 7.097,
+     "B": 7.755
+    },
+    "chi2_nu": 1.4226,
+    "lsb_bias_pct": {
+     "R": -6.71,
+     "G": -4.71,
+     "B": -3.25
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 8,
+     "colour_err_core_pct": 1.26,
+     "colour_err_ring_pct": 0.86,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 1.81
+    }
+   },
+   "wall_time_s": 12.4,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "2256b4dad3aca23f"
+ },
+ "final/osc_bright/s11": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 14.97,
+   "peak_rss_mib": 1102.2
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.847,
+    "fwhm_raw_px": 3.847,
+    "n_phot_stars": 28
+   },
+   "M1_eta_snr": {
+    "R": 0.9517,
+    "G": 0.8343,
+    "B": 0.9407
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": -0.23,
+    "G": -3.5,
+    "B": 0.72
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.0709,
+    "G": -0.0637,
+    "B": -0.0781
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1605,
+    "G": 0.1335,
+    "B": 0.1174
+   },
+   "M4_astrometric_rms_raw_px": 0.0688,
+   "M5_channel_scale_err_pct": {
+    "R/G": -1.5,
+    "B/G": -2.38
+   },
+   "M5_star_colour_err_pct": 1.791,
+   "M5_saturated_halo_colour_err_pct": 4.737,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 0.997,
+     "lag1_y": 0.0007,
+     "lag1_x": 0.0122,
+     "box_var_ratio": {
+      "4": 1.116,
+      "8": 1.351
+     }
+    },
+    "G": {
+     "z_std": 1.004,
+     "lag1_y": -0.0017,
+     "lag1_x": -0.0105,
+     "box_var_ratio": {
+      "4": 1.052,
+      "8": 1.029
+     }
+    },
+    "B": {
+     "z_std": 0.987,
+     "lag1_y": -0.0048,
+     "lag1_x": 0.0076,
+     "box_var_ratio": {
+      "4": 1.044,
+      "8": 1.018
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.678,
+    "fwhm_science_px": 2.75,
+    "ellipticity": 0.0926,
+    "trough_sigma_bright_median": 0.0,
+    "trough_over_3sigma_bright_frac": 0.0,
+    "n_bright": 4,
+    "trough_sigma_saturated_median": 0.0,
+    "trough_over_3sigma_saturated_frac": 0.0,
+    "n_saturated": 9,
+    "flux_change_pct": {
+     "G": 3.218
+    },
+    "chi2_nu": 1.8825,
+    "lsb_bias_pct": {
+     "R": -6.6,
+     "G": -5.84,
+     "B": -2.71
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 7,
+     "colour_err_core_pct": 0.48,
+     "colour_err_ring_pct": 1.7,
+     "dark_ring_permille_median": 0.59,
+     "dark_ring_permille_max": 10.46
+    },
+    "saturated": {
+     "n": 9,
+     "colour_err_core_pct": 8.34,
+     "colour_err_ring_pct": 0.64,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": -0.0
+    }
+   },
+   "wall_time_s": 14.2,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "843f790c21f5954b"
+ },
+ "final/osc_bright/s12": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 13.69,
+   "peak_rss_mib": 1044.2
+  },
+  "metrics_error": "ValueError('operands could not be broadcast together with shapes (44,45) (45,45) ')"
+ },
+ "final/osc_bright/s13": {
+  "run": {
+   "returncode": 0,
+   "wall_s": 13.62,
+   "peak_rss_mib": 1191.8
+  },
+  "metrics": {
+   "grid": {
+    "shape": [
+     360,
+     480
+    ],
+    "raw_px_per_coadd_px": 1.0
+   },
+   "coadd": {
+    "fwhm_px": 3.837,
+    "fwhm_raw_px": 3.837,
+    "n_phot_stars": 24
+   },
+   "M1_eta_snr": {
+    "R": 0.9163,
+    "G": 0.805,
+    "B": 0.6665
+   },
+   "M1_faint_flux_bias_pct": {
+    "R": null,
+    "G": null,
+    "B": null
+   },
+   "M2_lsb_bias_pct": {
+    "R": -0.57,
+    "G": 1.93,
+    "B": -0.09
+   },
+   "M2_blank_sky_offset_sigma": {
+    "R": -0.0726,
+    "G": -0.0408,
+    "B": -0.0808
+   },
+   "M2_bg_block_rms_sigma": {
+    "R": 0.1255,
+    "G": 0.1434,
+    "B": 0.137
+   },
+   "M4_astrometric_rms_raw_px": 0.0643,
+   "M5_channel_scale_err_pct": {
+    "R/G": 0.03,
+    "B/G": 0.42
+   },
+   "M5_star_colour_err_pct": 1.732,
+   "M5_saturated_halo_colour_err_pct": 3.861,
+   "M6_noise_whiteness": {
+    "R": {
+     "z_std": 0.998,
+     "lag1_y": -0.013,
+     "lag1_x": 0.0136,
+     "box_var_ratio": {
+      "4": 0.959,
+      "8": 1.145
+     }
+    },
+    "G": {
+     "z_std": 1.003,
+     "lag1_y": 0.0157,
+     "lag1_x": 0.0069,
+     "box_var_ratio": {
+      "4": 1.105,
+      "8": 1.01
+     }
+    },
+    "B": {
+     "z_std": 1.012,
+     "lag1_y": 0.006,
+     "lag1_x": 0.0094,
+     "box_var_ratio": {
+      "4": 1.101,
+      "8": 1.62
+     }
+    }
+   },
+   "M3_science": {
+    "fwhm_coadd_px": 3.837,
+    "fwhm_science_px": 3.103,
+    "ellipticity": 0.0273,
+    "trough_sigma_bright_median": 2.26,
+    "trough_over_3sigma_bright_frac": 0.5,
+    "n_bright": 4,
+    "trough_sigma_saturated_median": 0.0,
+    "trough_over_3sigma_saturated_frac": 0.182,
+    "n_saturated": 11,
+    "flux_change_pct": {
+     "R": 8.684,
+     "G": 6.787,
+     "B": 1.67
+    },
+    "chi2_nu": 2.3382,
+    "lsb_bias_pct": {
+     "R": -10.34,
+     "G": -3.37,
+     "B": -3.3
+    }
+   },
+   "display_stars": {
+    "bright": {
+     "n": 6,
+     "colour_err_core_pct": 0.25,
+     "colour_err_ring_pct": 0.37,
+     "dark_ring_permille_median": 0.07,
+     "dark_ring_permille_max": 7.72
+    },
+    "saturated": {
+     "n": 11,
+     "colour_err_core_pct": 8.0,
+     "colour_err_ring_pct": 3.02,
+     "dark_ring_permille_median": 0.0,
+     "dark_ring_permille_max": 31.51
+    }
+   },
+   "wall_time_s": 12.7,
+   "frames_accepted": {
+    "OSC": 64
+   },
+   "osc_sampling": "bayer-drizzle-point/0.1"
+  },
+  "sha_coadd": "aa35696387c5a70d"
+ },
+ "final/repro": {
+  "identical": true,
+  "first": "a9d3ddb80d4a27ec",
+  "again": "a9d3ddb80d4a27ec"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "cmd": [
+  ".venv/bin/python",
+  "-c",
+  "import sys; from meridian.cli import main; sys.exit(main(sys.argv[1:]))",
+  "run",
+  "/home/mohammed/Documents/Astrophotography/Unprocessed/Ready/M.1.25.12.2",
+  "--out",
+  "/tmp/claude-1000/s/073345129957/scratchpad/m1_base",
+  "--eta",
+  "0.5",
+  "--workers",
+  "12",
+  "--exclude",
+  "/home/mohammed/Documents/Astrophotography/Unprocessed/Ready/M.1.25.12.2/Meridian",
+  "--exclude",
+  "/home/mohammed/Documents/Astrophotography/Unprocessed/Ready/M.1.25.12.2/Meridian1",
+  "--exclude",
+  "/home/mohammed/Documents/Astrophotography/Unprocessed/Ready/M.1.25.12.2/Meridian2",
+  "--exclude",
+  "/home/mohammed/Documents/Astrophotography/Unprocessed/Ready/M.1.25.12.2/Meridian3",
+  "--exclude",
+  "/home/mohammed/Documents/Astrophotography/Unprocessed/Ready/M.1.25.12.2/process",
+  "--exclude",
+  "/home/mohammed/Documents/Astrophotography/Unprocessed/Ready/M.1.25.12.2/PixStacked"
+ ],
+ "returncode": 0,
+ "wall_s": 1047.0,
+ "peak_rss_gib": 23.22
+}

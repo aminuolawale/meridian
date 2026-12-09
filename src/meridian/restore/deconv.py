@@ -151,7 +151,8 @@ def _restore_block(y: np.ndarray, psf: np.ndarray, Ks: list[int], support: np.nd
     return snaps
 
 
-SAT_KEEP_SIGMA = 3.0        # saturated stars are kept as observed where their model exceeds this
+SAT_KEEP_SIGMA = 3.0
+SAT_SMOOTH_SNR = 30.0        # saturated stars are kept as observed where their model exceeds this
 PEDESTAL_SIGMA = 5.0        # c = 5 sigma_bg: S may reach -5 sigma, so negative noise excursions in the support can be fitted
 
 
@@ -235,7 +236,13 @@ def restore(y: np.ndarray, var: np.ndarray, psf_at, etas: list[float], valid: np
             ext = _fill(ext, interpolated, sigma=4.0 * k)
             # the saturated stars as observed, with a smooth edge
             sat_weight = np.clip(ndimage.gaussian_filter(sat_region.astype(np.float32), 2.0 * k) * 2, 0, 1)
-            sat_observed = np.where(valid, y - ext - unsat_model, 0) * sat_weight
+            # Kept as observed, but not noisier than the restored image around it: below SAT_SMOOTH_SNR the
+            # observed halo is blended toward a copy smoothed over half a FWHM (otherwise its raw per-pixel
+            # noise shows as a speckled ring where the restored, regularized image takes over)
+            y_s = ndimage.gaussian_filter(np.where(valid, y, 0), 0.5 * psf_fwhm)
+            w_obs = np.clip(np.abs(y) / (SAT_SMOOTH_SNR * sd), 0, 1)
+            y_obs = w_obs * y + (1 - w_obs) * y_s
+            sat_observed = np.where(valid, y_obs - ext - unsat_model, 0) * sat_weight
     support = support_mask(ext / sd, J)
     s0 = max(float(np.mean(ext[valid])), sig_bg)
     outs = {e: np.zeros_like(y) for e in etas}

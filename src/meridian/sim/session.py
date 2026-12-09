@@ -71,6 +71,7 @@ class SimConfig:
     dec_deg: float = 51.7
     start: datetime = field(default_factory=lambda: datetime(2026, 11, 1, 21, 0, tzinfo=timezone.utc))
     nebula: bool = True
+    n_bright: int = 0                # extra stars of 5e5-5e6 e- per exposure, which saturate (bench scenario)
 
 
 BAYER = "RGGB"
@@ -94,6 +95,16 @@ def _scene(cfg: SimConfig, rng: np.random.Generator, ch_names: list[str]):
             blobs.append((rng.uniform(0.3, 0.7) * W, rng.uniform(0.3, 0.7) * H, rng.uniform(10, 30),
                           rng.uniform(40, 120)))
     neb_color = {"R": 1.0, "G": 0.35, "B": 0.45, "L": 0.6, "Ha": 1.6, "OIII": 0.7, "SII": 0.4}
+    if cfg.n_bright:                      # drawn after everything else: the default scene is unchanged
+        nb = cfg.n_bright
+        x = np.concatenate([x, rng.uniform(0.1 * W, 0.9 * W, nb)])
+        y = np.concatenate([y, rng.uniform(0.1 * H, 0.9 * H, nb)])
+        flux = np.concatenate([flux, np.exp(rng.uniform(np.log(5e5), np.log(5e6), nb))])
+        tc = rng.uniform(-0.3, 0.3, nb)
+        for k, v in list(colors.items()):
+            extra = {"R": np.exp(tc), "G": np.ones(nb), "B": np.exp(-tc), "L": np.ones(nb),
+                     "Ha": np.exp(tc) * 0.15, "OIII": np.exp(-tc) * 0.12, "SII": np.exp(tc) * 0.1}[k]
+            colors[k] = np.concatenate([v, extra])
     return {"x": x, "y": y, "flux": flux, "colors": colors, "blobs": blobs, "neb_color": neb_color}
 
 
@@ -274,7 +285,13 @@ def simulate(cfg: SimConfig, out: str) -> dict:
     hdus[0].header["OSC"] = cfg.osc
     os.makedirs(os.path.join(out, "truth"), exist_ok=True)
     fits.HDUList(hdus).writeto(os.path.join(out, "truth", "truth.fits"), overwrite=True)
-    meta = {"frames": frames_meta, "gain": cfg.gain, "read_noise": cfg.read_noise, "osc": cfg.osc}
+    meta = {"frames": frames_meta, "gain": cfg.gain, "read_noise": cfg.read_noise, "osc": cfg.osc,
+            # what a truth comparison needs beyond the images (bench)
+            "sky_e": cfg.sky_e, "sky_mult": {"R": 1.1, "G": 1.0, "B": 0.8} if cfg.osc else {c: 1.0 for c in channels},
+            "dark_current": cfg.dark_current, "exptime": cfg.exptime, "beta": cfg.beta,
+            "width": cfg.width, "height": cfg.height, "seeing_ref": cfg.seeing_ref,
+            "blobs": [list(map(float, b)) for b in scene["blobs"]], "neb_color": scene["neb_color"],
+            "truth_scale": scale, "truth_shift": t_shift.tolist()}
     import json
     with open(os.path.join(out, "truth", "truth.json"), "w") as f:
         json.dump(meta, f, indent=1)

@@ -32,13 +32,14 @@ from ..core.parallel import parallel_map
 from ..io.frames import bayer_offsets, read_data
 from ..psf.moffat import moffat_stamp
 from ..reject.robust import tukey_reject
-from .memory import GIB, TileGeometry, max_concurrent_tiles
+from .memory import GIB, TileGeometry, pass2_concurrent_tiles, pass2_tile_bytes
 from .pass1 import GlobalModel, GroupModel
 
 PSF_HALF = 16
 BOX12 = np.array([1 / 24, 22 / 24, 1 / 24])     # discrete kernel with variance 1/12 px^2
 REJECT_K = 4.0
 REJECT_MODEL_REL_ERR = 0.03
+REJECT_CHUNK = 8192          # pixels per rejection block
 # Bayer drizzle needs each colour on each output pixel in at least DRIZZLE_MIN_SAMPLES frames (the
 # rejection's minimum) on all but DRIZZLE_MAX_LOW_FRAC of the pixels, and no systematic lock of colour to
 # pixel parity: the median share of a colour must be at least DRIZZLE_MIN_SHARE of what an even dither
@@ -174,7 +175,7 @@ def _tile_task(args: tuple) -> dict[str, Any]:
             li = np.where(inside, ix - bx0, 0).astype(np.intp)
             lj = np.where(inside, iy - by0, 0).astype(np.intp)
             vals = np.where(inside, I[lj, li], np.nan)
-            # dilation by 2 photosites = 1 superpixel, as on the channel grid
+            # dilation by 2 photosites = 1 superpixel, as on the channel grid; clipped star cores much wider
             badw = ndimage.binary_dilation(mask != 0, iterations=2)[lj, li] | ~inside
             satw = ((mask & np.uint16(MaskBit.SATURATED)) != 0)[lj, li] & inside
             col = CIDX[(lj + by0) % 2, (li + bx0) % 2]
@@ -223,6 +224,7 @@ def _tile_task(args: tuple) -> dict[str, Any]:
     stats: dict[str, Any] = {"tile": [ty, tx], "frames": M}
     rej_any = np.zeros((T, T), bool)
     lowconf = np.zeros((T, T), bool)
+    satfill = np.zeros((T, T), bool)     # filled from clipped samples: a lower bound, with no colour
     # coverage: fraction of the total weight whose frame has a usable sample at the pixel, in any
     # colour (in drizzle mode a frame supplies one colour per output pixel)
     w_all = np.array([p.flux_scale[0] ** 2 / (p.noise[0] * nsc[0]) ** 2 for p in frames])
@@ -236,17 +238,27 @@ def _tile_task(args: tuple) -> dict[str, Any]:
         # per-sample noise: a superpixel G averages two photosites, so one photosite has sqrt(2) times its sigma
         sig = np.array([p.noise[c] * nsc[c] for p in frames], dtype=np.float32)
         V = X[c].reshape(M, -1)
-        # sky + read noise (measured per frame) plus the source's own shot noise, (I - sky)/(g flat)
-        src = np.maximum((np.nan_to_num(V) - PED[c][:, None]) * Fc[:, None], 0) / (g * FLAT.reshape(M, -1))
-        # sky + read noise scales as 1/flat across the field (sky e- ~ flat, divided by flat), the measured
-        # per-frame sigma being that of a median (flat = 1) pixel
         fl = FLAT.reshape(M, -1)
-        # plus a model-error term proportional to the signal: seeing, registration and flux-scale
-        # differences between frames make bright structure disagree by a few per cent, which is not
-        # an outlier
-        sig_e = np.maximum(np.nan_to_num(V) - PED[c][:, None], 0) * REJECT_MODEL_REL_ERR
-        S = np.sqrt(sig[:, None] ** 2 / fl + src + (sig_e * Fc[:, None]) ** 2) / Fc[:, None]
-        mu, rej = tukey_reject(V, S, k=REJECT_K)
+        ped = PED[c].astype(np.float32)[:, None]
+        # Rejection runs on blocks of pixels so its temporaries stay small whatever the tile and frame count
+        # (book §8.3: the memory model counts the frame stack, not full-stack float64 work arrays).
+        N = V.shape[1]
+        mu = np.empty(N, np.float32)
+        rej = np.zeros((M, N), bool)
+        for j0 in range(0, N, REJECT_CHUNK):
+            j1 = min(N, j0 + REJECT_CHUNK)
+            Vc, flc = V[:, j0:j1], fl[:, j0:j1]
+            above = np.maximum(np.nan_to_num(Vc) - ped, 0)
+            # sky + read noise (measured per frame; it scales as 1/flat across the field, the measured sigma
+            # being that of a median, flat = 1, pixel), the source's own shot noise (I - sky)/(g flat), and a
+            # model-error term proportional to the signal: seeing, registration and flux-scale differences
+            # between frames make bright structure disagree by a few per cent, which is not an outlier
+            var_c = sig[:, None] ** 2 / flc + above * Fc[:, None] / (np.float32(g) * flc)
+            var_c += (above * np.float32(REJECT_MODEL_REL_ERR) * Fc[:, None]) ** 2
+            S = np.sqrt(var_c) / Fc[:, None]
+            del var_c, above
+            mu[j0:j1], rej[:, j0:j1] = tukey_reject(Vc, S, k=REJECT_K)
+            del S
         valid = np.isfinite(V) & ~rej
         rej_any |= rej.any(0).reshape(T, T)
         stats[f"rejected_frac_{group.channels[c]}"] = float(rej.sum() / max(np.isfinite(V).sum(), 1))
@@ -261,7 +273,8 @@ def _tile_task(args: tuple) -> dict[str, Any]:
             fill_sat = none_valid & np.isfinite(sat_level)
             fill_mask = none_valid & ~fill_sat & (MCNT[c].ravel() > 0)
             mu_f = np.where(fill_sat, sat_level, np.where(fill_mask, masked_mean, mu_f))
-            lowconf |= (fill_mask | fill_sat).reshape(T, T)
+            lowconf |= fill_mask.reshape(T, T)
+            satfill |= fill_sat.reshape(T, T)
             # covered, but no frame put this colour here (sparse dithering in drizzle mode): interpolate
             # from neighbouring pixels of the same colour and flag it
             gap = none_valid & ~fill_sat & ~fill_mask & covered
@@ -379,7 +392,7 @@ def _tile_task(args: tuple) -> dict[str, Any]:
     m_out[rej_any] |= np.uint16(MaskBit.SUBSTITUTED)
     # saturated in the coadd: at least half of the covering frames saturated (a satellite or a
     # cosmic ray saturating one frame is an outlier the rejection already handled)
-    SAT = (SATN > 0) & (2 * SATN >= np.maximum(COVN, 1))
+    SAT = ((SATN > 0) & (2 * SATN >= np.maximum(COVN, 1))) | satfill
     m_out[SAT] |= np.uint16(MaskBit.SATURATED)
     m_out[lowconf & ~SAT] |= np.uint16(MaskBit.LOW_CONFIDENCE)
     filled = SAT | lowconf
@@ -486,14 +499,15 @@ def run_pass2(gm: GlobalModel, work_dir: str, workers: int, mem_bytes: int, log:
         geom, s_out = plan[name]["geom"], plan[name]["scale"]
         Ho, Wo = specs[name]["shape"]
         nty, ntx = math.ceil(Ho / geom.core), math.ceil(Wo / geom.core)
-        admit = max_concurrent_tiles(M * C, mem_bytes, geom=geom)
+        admit = pass2_concurrent_tiles(M, C, mem_bytes, geom=geom)
         n_work = max(1, min(workers, admit))
         if admit == 0:
             log.append(f"[{name}] one tile of {M} frames x {C} channels exceeds the memory budget; "
                        "running one tile at a time anyway (frame-chunked rejection is not implemented)")
         mode = " Bayer drizzle," if s_out == 2 else (" superpixels," if group.bayer else "")
         progress(f"Pass 2 [{name}]:{mode} {Wo}x{Ho} output, {nty * ntx} tiles of {geom.core}px "
-                 f"(+{geom.halo}px halo), {M} frames x {C} channel(s), {n_work} concurrent tile(s)")
+                 f"(+{geom.halo}px halo), {M} frames x {C} channel(s), {n_work} concurrent tile(s) of "
+                 f"~{pass2_tile_bytes(M, C, geom) / GIB:.2f} GiB within a {mem_bytes / GIB:.1f} GiB budget")
         tasks = [(name, ty, tx) for ty in range(nty) for tx in range(ntx)]
         stats = parallel_map(_tile_task, tasks, n_work, log, initializer=_init, initargs=(gm, specs))
         o = outs[name]

@@ -41,7 +41,17 @@ HELDOUT_PSF_MAX = 0.25      # held-out core residual above which the PSF model i
 def coadd_masks(mask: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """(valid, filled, saturated) from the coadd MASK plane."""
     saturated = (mask & np.uint16(MaskBit.SATURATED)) != 0
-    filled = saturated | ((mask & np.uint16(MaskBit.LOW_CONFIDENCE)) != 0)
+    lowc = (mask & np.uint16(MaskBit.LOW_CONFIDENCE)) != 0
+    filled = saturated | lowc
+    # Coadds written before Pass 2 flagged clip-filled pixels SATURATED marked them LOW_CONFIDENCE: in a
+    # filled patch that touches a saturated core, the values are the clip level times each colour's gain
+    # (blue-magenta on OSC), not a measurement
+    if saturated.any() and lowc.any():
+        lab, n = ndimage.label(filled)
+        hit = np.zeros(n + 1, bool)
+        hit[np.unique(lab[saturated])] = True
+        hit[0] = False
+        saturated = saturated | (hit[lab] & lowc)
     edge = (mask & np.uint16(MaskBit.EDGE)) != 0
     nocov = (mask & np.uint16(MaskBit.NO_COVERAGE)) != 0
     # Coadds written before EDGE became geometric (Pass 2) also flag pixels whose samples were masked in
@@ -99,6 +109,45 @@ def star_colours(fit: StarFit, cal_chans: dict[str, np.ndarray], fwhm: float) ->
     return {c: col[i] for i, c in enumerate(names)}
 
 
+CHROMA_SNR = 15.0          # a chroma scale is used where the smoothed luminance reaches this SNR:
+CHROMA_SNR_LO = 8.0        # colour noise ~ sqrt(3)/SNR, ~10 % (fading in from 8); at SNR 5 faint stars
+                           # were speckled red and green (M1 star field)
+CHROMA_SCALES = 5          # Gaussian widths 1.5, 3, 6, 12, 24 px (x FWHM / 3.4 for wide PSFs)
+
+
+def chroma_map(chans: dict[str, np.ndarray], L: np.ndarray, sigma_L: float, fwhm: float) -> dict[str, np.ndarray]:
+    """Colour ratio c/L of the extended emission, unbiased at every brightness (book §7.3: linear RGB
+    ratios are preserved). The ratio is measured on Gaussian-smoothed planes, the scale growing where
+    the luminance is faint: each pixel takes the finest scale at which the smoothed luminance reaches
+    CHROMA_SNR (blended in from CHROMA_SNR_LO). Only where even the widest scale holds no signal (SNR < 3,
+    i.e. blank sky) does the colour go to neutral, so noise is not given a colour.
+
+    The previous map, (c + k) / (L + k) with k = 2 sigma_L, pulled every faint ratio toward 1: a red
+    nebula at 1-5 sigma lost a quarter of its R in the science planes."""
+    names = list(chans)
+    s0 = 1.5 * max(1.0, fwhm / 3.4)
+    chroma = {c: np.ones(L.shape, np.float32) for c in names}
+    snr_wide = None
+    for i in reversed(range(CHROMA_SCALES)):            # widest first, finer scales overwrite
+        s = s0 * 2 ** i
+        sm_L = ndimage.gaussian_filter(L.astype(np.float32), s)
+        snr = sm_L / (sigma_L / (2 * np.sqrt(np.pi) * s))
+        if snr_wide is None:
+            snr_wide = snr
+        w = np.clip((snr - CHROMA_SNR_LO) / (CHROMA_SNR - CHROMA_SNR_LO), 0, 1) if i < CHROMA_SCALES - 1 \
+            else np.ones_like(snr)
+        Lpos = np.maximum(sm_L, 1e-30)
+        for c in names:
+            r = np.maximum(ndimage.gaussian_filter(chans[c].astype(np.float32), s), 0) / Lpos
+            r = np.where(sm_L > 0, r, 1.0)
+            chroma[c] = (w * r + (1 - w) * chroma[c]).astype(np.float32)
+    # blank sky (no signal even at the widest scale): neutral
+    wn = np.clip((snr_wide - 1.0) / 2.0, 0, 1)
+    for c in names:
+        chroma[c] = np.clip(wn * chroma[c] + (1 - wn), 0, 10).astype(np.float32)
+    return chroma
+
+
 def colour_planes(res, cal_dn: dict[str, np.ndarray], color_names: list[str], psf_at, fwhm: float,
                   sigma_L: float, valid: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """(rgb, rgb_stars): linear colour planes coupled to the restored luminance (Stage 4a/4b).
@@ -112,6 +161,8 @@ def colour_planes(res, cal_dn: dict[str, np.ndarray], color_names: list[str], ps
     fit = res.star_fit
     rgb_st = {c: np.zeros_like(res.image) for c in uniq}
     ext = {c: cal_dn[c].astype(np.float32) for c in uniq}
+    star_P = None                    # the stars in the coadd (luminance, PSF P), and per colour
+    star_Pc: dict[str, np.ndarray] = {}
     if fit is not None and len(fit):
         cols = star_colours(fit, cal_dn, fwhm)
         T = target_kernel(psf_at(0.5 * W, 0.5 * H), res.eta)
@@ -123,17 +174,24 @@ def colour_planes(res, cal_dn: dict[str, np.ndarray], color_names: list[str], ps
             cmap = np.where(den > 1e-6 * max(float(den.max()), 1e-30), num / np.maximum(den, 1e-30), 1.0)
             rgb_st[c] = (star_layer * cmap).astype(np.float32)
             # stars out of the colour coadds before their chroma is measured
-            ext[c] = ext[c] - render_star_layer((H, W), colfit, np.array([1.0]), [P])
+            star_Pc[c] = render_star_layer((H, W), colfit, np.array([1.0]), [P])
+            ext[c] = ext[c] - star_Pc[c]
+        star_P = render_star_layer((H, W), fit, np.array([1.0]), [P])
     hole = res.interpolated if res.interpolated is not None else np.zeros((H, W), bool)
     hole = ndimage.binary_dilation(hole, iterations=2) & valid
     Lext = sum(ext[c] for c in uniq) / len(uniq)
-    k = 2.0 * sigma_L          # faint sky tends to neutral instead of to its noise
-    sm_sigma = 1.5 * max(1.0, fwhm / 3.4)
-    sm_L = ndimage.gaussian_filter(_fill(Lext, hole), sm_sigma)
-    chroma = {}
-    for c in uniq:
-        sm_c = ndimage.gaussian_filter(_fill(ext[c], hole), sm_sigma)
-        chroma[c] = (np.maximum(sm_c, 0) + k) / (np.maximum(sm_L, 0) + k)
+    chroma = chroma_map({c: _fill(ext[c], hole) for c in uniq}, _fill(Lext, hole), sigma_L, fwhm)
+    if star_P is not None:
+        # Where a star outshines the noise, the colour of whatever the extended image holds there (the
+        # restoration's residual halo, interpolated cores) is the star's own colour, not the chroma of the
+        # colour coadds minus a single-PSF star model: the channels' PSFs differ (on M1, FWHM R 7.05,
+        # G 7.23, B 7.53 px), so that difference is a ring of opposite sign in R and B, which rendered as
+        # coloured fringes and crescents on every bright star.
+        w = star_P ** 2 / (star_P ** 2 + sigma_L ** 2)
+        for c in uniq:
+            cstar = np.where(star_P > 1e-6 * max(float(star_P.max()), 1e-30),
+                             star_Pc[c] / np.maximum(star_P, 1e-30), 1.0)
+            chroma[c] = (1 - w) * chroma[c] + w * cstar
     norm = sum(chroma[c] for c in uniq) / len(uniq)
     rgb = np.stack([neb_L * chroma[c] / norm + rgb_st[c] for c in color_names]).astype(np.float32)
     rgb_stars = np.stack([rgb_st[c] for c in color_names]).astype(np.float32)
@@ -320,10 +378,12 @@ def finish(coadd: Record, out_dir: str, etas: list[float], star_split: bool, rep
         rep(f"Stage 4b: rendering eta={res.eta}")
         disp, rparams = render(rgb, res.image, Lvar, valid, stars=res.stars if star_split else None,
                                rgb_stars=rgb_stars if star_split else None)
-        # cores saturated in every frame carry no colour information: render them white
-        core = ndimage.binary_dilation(saturated, iterations=1) & valid
+        # saturated cores hold a lower bound, not a measurement: render them white, with a soft edge
+        # (a hard step reads as a flat disc pasted onto the star)
+        core = saturated & valid
         if core.any():
-            disp = np.where(core, 1.0, disp).astype(np.float32)
+            w = np.clip(2.0 * ndimage.gaussian_filter(core.astype(np.float32), 0.35 * fwhm), 0, 1)
+            disp = (disp * (1 - w) + w).astype(np.float32)
         cy, cx = display_crop(valid)
         disp = disp[..., cy, cx]
         dpath = os.path.join(out_dir, f"display_eta{res.eta:g}.tif")

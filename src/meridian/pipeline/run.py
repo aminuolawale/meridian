@@ -13,6 +13,7 @@ from typing import Any, Callable
 
 import numpy as np
 from astropy.io import fits
+from scipy import ndimage
 from astropy.wcs import WCS
 from astropy.wcs.utils import fit_wcs_from_points
 from astropy.coordinates import SkyCoord
@@ -93,20 +94,134 @@ def _output_wcs(gm: GlobalModel, log: list[str], scale: int = 1) -> WCS | None:
     return out
 
 
-def _stack_surface(sci: np.ndarray, var: np.ndarray, valid: np.ndarray, max_degree: int):
+EMISSION_SCALES = (16.0, 32.0)    # px: nebulae (stars are handled by the clipped block medians)
+EMISSION_K = 3.0                  # one-sided threshold, in the spread of each smoothed residual
+EMISSION_MAX_SHARE = 0.35         # never mask more than this share of the field: the fit needs sky
+VAR_RATIO_RANGE = (0.8, 1.25)     # measured/predicted noise accepted for the VAR calibration
+PEDESTAL_QUANTILES = (2.275, 15.866)   # per cent: the noise's mu - 2 sigma and mu - sigma (book §4.2)
+
+
+def emission_mask(resid: np.ndarray, sd: float, valid: np.ndarray) -> np.ndarray:
+    """Extended emission in the background-subtracted stack: positive excursions of the Gaussian-smoothed
+    residual above EMISSION_K times the larger of its noise (white noise of per-pixel sigma sd smoothed
+    by width s: sd / (2 sqrt(pi) s)) and its own robust spread (background errors and unresolved stars
+    fluctuate more than the noise at large scales, and are not emission), grown by one scale. If that
+    covers more than EMISSION_MAX_SHARE of the field, the threshold is raised until it does not."""
+    w = valid.astype(np.float32)
+    v = np.where(valid, resid, 0).astype(np.float32)
+    sms = []
+    for s_ in EMISSION_SCALES:
+        num = ndimage.gaussian_filter(v, s_)
+        den = ndimage.gaussian_filter(w, s_)
+        good = valid & (den > 0.5)
+        if good.sum() < 100:
+            continue
+        sm = num / np.maximum(den, 1e-3)
+        med = float(np.median(sm[good]))
+        spread = 1.4826 * float(np.median(np.abs(sm[good] - med)))
+        sms.append((s_, sm - med, good, max(sd / (2 * np.sqrt(np.pi) * s_), spread)))
+    k = EMISSION_K
+    for _ in range(8):
+        out = np.zeros(resid.shape, bool)
+        for s_, sm, good, base in sms:
+            hit = good & (sm > k * base)
+            if hit.any():
+                out |= ndimage.binary_dilation(hit, iterations=int(round(s_)))
+        if not valid.any() or out[valid].mean() <= EMISSION_MAX_SHARE:
+            return out
+        k *= 1.5
+    return out
+
+
+def _max_degree(gm, group_name: str, c: str) -> int:
+    g = gm.groups[group_name]
+    fit = g.background[g.channels.index(c)] if c in g.channels else None
+    # The per-frame models fit only frame-to-frame differences, so a gradient common to all frames (the
+    # time average) is left in the stack whichever model was accepted; GCV picks the degree needed to
+    # remove it. After an accepted parallactic model what is left is the error of its mean slope and
+    # curvature (book Eq. 4.3), a quadratic; after the free per-frame fallback, the time-averaged
+    # background, whatever its shape. Fewer terms bend less into faint emission.
+    return 2 if (fit is not None and fit.model == "parallactic") else 4
+
+
+def shared_emission_mask(scis: list, vars_: list, valid: np.ndarray, degrees: list[int]) -> np.ndarray:
+    """One emission mask for every channel, found on the inverse-variance weighted sum of the channels'
+    residuals. Emission is where the sky is, whatever its colour; per-channel masks each catch their
+    own noise excursions, and a polynomial fitted around different holes in each channel leaves the
+    channels' backgrounds different (bench: block rms +0.03-0.05 sigma on OSC)."""
+    emis = np.zeros(valid.shape, bool)
+    for _ in range(2):
+        num = np.zeros(valid.shape, np.float64)
+        wsum = 0.0
+        for sci, var, deg in zip(scis, vars_, degrees):
+            surf, _ = _stack_surface(sci, var, valid, deg, emis=emis, level=False)
+            w = 1.0 / float(np.nanmedian(np.where(valid, var, np.nan)))
+            num += w * np.where(valid, sci - surf, 0)
+            wsum += w
+        emis = emission_mask((num / wsum).astype(np.float32), float(1 / np.sqrt(wsum)), valid)
+    return emis
+
+
+def _stack_surface(sci: np.ndarray, var: np.ndarray, valid: np.ndarray, max_degree: int,
+                   emis: np.ndarray | None = None, level: bool = True):
+    """Smooth background left in the stack, in two parts.
+
+    Shape: a GCV-chosen polynomial on 32-px block medians, fitted on blocks free of extended emission
+    (book §4.1: a surface fitted through a nebula bends up into it and carves a moat around it); the
+    emission is found on the residual of the previous fit, twice over.
+    Level: the median-based fit sits high wherever unresolved stars skew the sky, so the constant is
+    re-anchored from the low quantiles of the emission- and star-free residual, as in book §4.2 (2nd
+    percentile plus 2.054 sigma). Sigma is taken from the 16th percentile instead of second differences,
+    which the stars between the masks inflate (measured: the anchor then over-corrects by ~0.06 sigma).
+    The book notes the rule is biased when no part of the field is empty; the masked share is recorded."""
     H, W = sci.shape
-    v = np.where(valid, sci, np.nan)
-    blocks = block_medians_nan(v)
-    nby, nbx = blocks.shape
-    sd = np.sqrt(np.nanmedian(np.where(valid, var, np.nan))) / BLOCK * 1.25
+    sd_pix = float(np.sqrt(np.nanmedian(np.where(valid, var, np.nan))))
+    sd = sd_pix / BLOCK * 1.25
+    yy, xx = np.mgrid[0:H, 0:W]
+    xn_full, yn_full = 2 * xx / max(W - 1, 1) - 1, 2 * yy / max(H - 1, 1) - 1
+    nby, nbx = H // BLOCK, W // BLOCK
     yc = (np.arange(nby) + 0.5) * BLOCK - 0.5
     xc = (np.arange(nbx) + 0.5) * BLOCK - 0.5
     YC, XC = np.meshgrid(yc, xc, indexing="ij")
     xn, yn = 2 * XC.ravel() / max(W - 1, 1) - 1, 2 * YC.ravel() / max(H - 1, 1) - 1
-    vals = blocks.ravel()
-    fit = fit_surface(vals, np.full(vals.shape, sd), xn, yn, max_degree=max_degree)
-    yy, xx = np.mgrid[0:H, 0:W]
-    surf = fit.evaluate(2 * xx / max(W - 1, 1) - 1, 2 * yy / max(H - 1, 1) - 1)
+    fixed = emis is not None
+    emis = emis.copy() if fixed else np.zeros((H, W), bool)
+    fit = surf = None
+    for it in range(1 if fixed else 3):
+        vals = block_medians_nan(np.where(valid & ~emis, sci, np.nan)).ravel()
+        if np.isfinite(vals).sum() < 12:
+            break
+        fit = fit_surface(vals, np.full(vals.shape, sd), xn, yn, max_degree=max_degree)
+        surf = fit.evaluate(xn_full, yn_full)
+        if it < 2 and not fixed:
+            emis = emission_mask(sci - surf, sd_pix, valid)
+    if fit is None:      # too little empty sky for a masked fit: the unmasked stack
+        emis[:] = False
+        vals = block_medians_nan(np.where(valid, sci, np.nan)).ravel()
+        fit = fit_surface(vals, np.full(vals.shape, sd), xn, yn, max_degree=max_degree)
+        surf = fit.evaluate(xn_full, yn_full)
+    if not level:
+        return surf.astype(np.float32), fit
+    # the level is read on sky between the stars: compact sources (smoothed residual above 2 of its noise)
+    # are left out
+    res0 = np.where(valid, sci - surf, 0).astype(np.float32)
+    sm = ndimage.gaussian_filter(res0, 1.5)
+    stars = ndimage.binary_dilation(sm > 2 * sd_pix / (2 * np.sqrt(np.pi) * 1.5), iterations=3)
+    use = valid & ~emis & ~stars
+    r = np.where(use, sci - surf, np.nan)
+    shift = 0.0
+    if use.sum() > 1000:
+        # mean of the noise from its lower tail only: q(2.28%) = mu - 2 sigma, q(15.87%) = mu - sigma, so
+        # mu = 2 q(15.87) - q(2.28). Faint stars and emission skew the upper tail, not this one.
+        q02, q16 = np.percentile(r[use], list(PEDESTAL_QUANTILES))
+        shift = float(2 * q16 - q02)
+        surf = surf + shift
+        # the same lower-tail spread in units of the predicted noise: how far VAR is from the truth
+        z = r[use] / np.sqrt(np.maximum(var[use], 1e-30))
+        z02, z16 = np.percentile(z, list(PEDESTAL_QUANTILES))
+        fit.noise_ratio = float(z16 - z02)
+    fit.emission_fraction = float(emis[valid].mean()) if valid.any() else 0.0
+    fit.pedestal_shift_sigma = shift / sd_pix if sd_pix > 0 else 0.0
     return surf.astype(np.float32), fit
 
 
@@ -257,25 +372,47 @@ def run(opts: RunOptions, progress: Callable[[str], None] = print) -> dict[str, 
     filled = saturated | ((mask & np.uint16(MaskBit.LOW_CONFIDENCE)) != 0)
     valid = ((coverage > 0.5) | filled) & ((mask & np.uint16(MaskBit.NO_COVERAGE)) == 0)
     bg_diag: dict[str, Any] = {}
+    degrees = [_max_degree(gm, groups_of[i], c) for i, c in enumerate(names)]
+    # one emission mask for all channels (a single channel finds its own, inside _stack_surface)
+    emis_all = shared_emission_mask(scis, vars_, valid, degrees) if len(names) > 1 else None
     for i, c in enumerate(names):
         g = gm.groups[groups_of[i]]
         fit = g.background[g.channels.index(c)] if c in g.channels else None
-        # The per-frame models fit only frame-to-frame differences, so a gradient common to all
-        # frames (the time average) is left in the stack whichever model was accepted; GCV picks
-        # the degree needed to remove it.
-        max_deg = 4
-        surf, sfit = _stack_surface(scis[i], vars_[i], valid, max_deg)
+        max_deg = degrees[i]
+        surf, sfit = _stack_surface(scis[i], vars_[i], valid, max_deg, emis=emis_all)
         scis[i] = scis[i] - surf
         amp = float(np.ptp(surf[valid]) / np.median(np.sqrt(vars_[i][valid])))
+        # VAR calibration (book §8.1, metric 6): the blank sky's measured spread over the predicted one.
+        # The per-frame noise is measured on frames full of faint stars and comes out high; a ratio
+        # outside VAR_RATIO_RANGE means something else is wrong, and VAR is left alone with a warning.
+        nr = sfit.noise_ratio
+        var_ok = bool(np.isfinite(nr) and VAR_RATIO_RANGE[0] <= nr <= VAR_RATIO_RANGE[1])
+        if var_ok:
+            vars_[i] = (vars_[i] * nr * nr).astype(np.float32)
+        prov.append(LedgerEntry(f"stage2.var_calibration[{c}]", "blank-sky-lower-tail/0.1", L.L1,
+                                params_in={"accepted_range": list(VAR_RATIO_RANGE)},
+                                params_inferred={"measured_over_predicted_sigma": round(nr, 4) if np.isfinite(nr) else None,
+                                                 "applied": var_ok},
+                                gate=GateDecision("var_calibration", GateAction.ACCEPT if var_ok else GateAction.WARN,
+                                                  f"{c}: blank-sky noise is {nr:.3f} of VAR's prediction; "
+                                                  + ("VAR rescaled" if var_ok else "outside the accepted range, "
+                                                     "VAR kept as predicted"))))
         bg_diag[c] = {"frame_model": fit.diagnostics() if fit else None, "stack_surface_degree": sfit.degree,
                       "stack_surface_gcv": sfit.gcv, "stack_surface_blocks_used": [sfit.n_used, sfit.n_total],
-                      "stack_surface_peak_to_peak_in_noise_units": round(amp, 2)}
+                      "stack_surface_peak_to_peak_in_noise_units": round(amp, 2),
+                      "stack_surface_emission_masked_fraction": round(sfit.emission_fraction, 4),
+                      "stack_surface_pedestal_shift_sigma": round(sfit.pedestal_shift_sigma, 4)}
         reason = (f"{c}: sky pedestal and static gradient removed by a degree-{sfit.degree} surface on the stack "
-                  f"(peak-to-peak {amp:.1f} sigma); a background static on the sky is not identifiable from "
+                  f"(peak-to-peak {amp:.1f} sigma), fitted outside the {100 * sfit.emission_fraction:.0f}% of the "
+                  "field masked as extended emission; a background static on the sky is not identifiable from "
                   "the frames, so faint emission on scales comparable to the field may be removed with it")
-        prov.append(LedgerEntry(f"stage2.stack_surface[{c}]", "gcv-poly-asymmetric-clip/0.1", L.L0,
-                                params_in={"max_degree": max_deg},
-                                params_inferred={"degree": sfit.degree, "peak_to_peak_sigma": round(amp, 2)},
+        prov.append(LedgerEntry(f"stage2.stack_surface[{c}]", "gcv-poly-emission-masked/0.2", L.L0,
+                                params_in={"max_degree": max_deg, "emission_scales_px": list(EMISSION_SCALES),
+                                           "emission_k_sigma": EMISSION_K, "emission_max_share": EMISSION_MAX_SHARE,
+                                           "pedestal_quantiles_pct": list(PEDESTAL_QUANTILES)},
+                                params_inferred={"degree": sfit.degree, "peak_to_peak_sigma": round(amp, 2),
+                                                 "emission_masked_fraction": round(sfit.emission_fraction, 4),
+                                                 "pedestal_shift_sigma": round(sfit.pedestal_shift_sigma, 4)},
                                 gate=GateDecision("static_background", GateAction.WARN, reason)))
 
     ref_prod = products[gm.ref_group]

@@ -83,8 +83,8 @@ HALF_REF = 24        # stamp half-size
 def _cut_stamps(img: np.ndarray, xs: np.ndarray, ys: np.ndarray, half: int,
                 norm_radius: float = NORM_RADIUS) -> np.ndarray:
     """Sub-pixel centred stamps (cubic interpolation), normalized by the flux within NORM_RADIUS.
-    No per-stamp background is removed: the coadd's background is already subtracted, and a
-    per-stamp ring estimate has noise comparable to the wings themselves at 10-15 px."""
+    No per-stamp background is removed (a per-stamp ring estimate has noise comparable to the wings
+    themselves at 10-15 px); the caller removes one sky offset common to all stamps."""
     off = np.arange(-half, half + 1, dtype=np.float64)
     yy, xx = np.meshgrid(off, off, indexing="ij")
     ap = np.hypot(xx, yy) <= min(norm_radius, half)
@@ -190,11 +190,20 @@ def fit_empirical_psf(img: np.ndarray, valid: np.ndarray, mask: np.ndarray | Non
         yy, xx = np.meshgrid(off, off, indexing="ij")
         ring = np.hypot(xx, yy) >= half - 2
         lvl = np.array([np.median(work[int(round(y)) + yy[ring], int(round(x)) + xx[ring]]) for x, y in zip(xs, ys)])
-        sky_ok = np.abs(lvl) < 3 * st.noise
+        # One sky offset for every stamp: the median outer-ring level over all candidates. The stack's
+        # zero is set from the sky between stars to a fraction of a sigma, and the remainder, summed over
+        # a stamp of (2 half + 1)^2 pixels, became PSF wing: on M1 a +0.1 sigma level moved 1.5 % of the
+        # encircled energy into the wings, and the restoration drew dark rings around one bright star in
+        # five. Averaged over hundreds of stars this estimate has no noise to speak of, and the halo at
+        # the stamp edge (encircled energy 0.9997 at 32 px) is below a hundredth of a count per pixel.
+        sky0 = float(np.median(lvl[np.abs(lvl) < 3 * st.noise])) if (np.abs(lvl) < 3 * st.noise).sum() >= min_stars else 0.0
+        sky_ok = np.abs(lvl - sky0) < 3 * st.noise
         cand, xs, ys = cand[sky_ok], xs[sky_ok], ys[sky_ok]
+    else:
+        sky0 = 0.0
     if cand.size < min_stars:
         raise PSFFitError(f"only {cand.size} isolated unsaturated stars with SNR > 50 on clean sky")
-    stamps = _cut_stamps(work, xs, ys, half, NORM_RADIUS * k)
+    stamps = _cut_stamps(work - np.float32(sky0), xs, ys, half, NORM_RADIUS * k)
     uv = np.column_stack([2 * xs / max(W - 1, 1) - 1, 2 * ys / max(H - 1, 1) - 1])
     flux = st.flux[cand]
     # hold out every third star (in brightness order) for validation
@@ -207,8 +216,8 @@ def fit_empirical_psf(img: np.ndarray, valid: np.ndarray, mask: np.ndarray | Non
         mean = np.median(X, axis=0).reshape(2 * half + 1, -1)
         fw = _fwhm(mean)
         # wings: SNR^2-weighted mean of the stamps' azimuthal profiles. The median is noise-limited
-        # beyond ~10 px, and an outer-ring background estimate removes real halo light; the coadd's
-        # background is already subtracted, so neither is used.
+        # beyond ~10 px, and a per-stamp outer-ring background estimate is as noisy as the wings; the
+        # stamps carry only the one common sky offset removed above.
         wts = np.clip(st.snr[cand][sel], 0, None) ** 2
         profs = np.array([_radial_profile(x.reshape(mean.shape))[1] for x in X])
         wing = (profs * wts[:, None]).sum(0) / wts.sum()
@@ -266,6 +275,6 @@ def fit_empirical_psf(img: np.ndarray, valid: np.ndarray, mask: np.ndarray | Non
     diag = {"n_modes": K, "heldout_error_by_modes": {k: round(v, 4) for k, v in scores.items()},
             "stamp_half_px": half, "poly_order": final.order,
             "encircled_energy": {str(rr): round(float(mean_stamp[r <= rr].sum()), 4) for rr in (2, 4, 8, 16, 32)},
-            "median_star_flux": float(np.median(flux))}
+            "median_star_flux": float(np.median(flux)), "stamp_sky_offset": round(sky0, 4)}
     return EmpiricalPSF(final, (H, W), _fwhm(mean_stamp), int(fit.sum()), int(test.sum()),
                         scores[K], scores[1], diag)

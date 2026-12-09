@@ -194,6 +194,9 @@ class SurfaceFit:
     gcv: dict[int, float]
     n_used: int
     n_total: int
+    emission_fraction: float = 0.0     # share of the image masked as emission before the fit
+    pedestal_shift_sigma: float = 0.0  # re-anchoring of the constant term, in per-pixel sigma
+    noise_ratio: float = float("nan")  # blank-sky noise / VAR's prediction
 
     def evaluate(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
         return _poly2d(x, y, self.degree) @ self.coeffs

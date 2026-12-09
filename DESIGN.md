@@ -386,6 +386,13 @@ Ground truth is written alongside, so every metric of §2.1 is computable.
   configuration file committed beside the results.
 - Reports confidence intervals across fields and seeds; paired comparisons
   where possible (Ex. 9.2).
+- **Built so far:** `meridian.bench.metrics` scores a run against the simulator's
+  truth on the seven metrics of book §2.1, and `meridian.bench.suite` runs several
+  versions of the pipeline on the same simulated sessions (A/B, three seeds).
+  `meridian.bench.real` holds the checks that need no truth, for real sessions.
+  The metrics are declared in `bench/METRICS.md`, and the plan they drove, with
+  its reviews, is in `bench/PLAN.md`. External tools and injected sources in real
+  frames are not built yet.
 
 ---
 
@@ -593,6 +600,22 @@ recorded in the provenance ledger as an implementation version.
   star-core white (1810 σ_bg) left the nebula mid-curve, grey and dim, next to PixInsight and Siril
   renderings of the same data. The floor sets the nebula white on M1 (150 σ_bg). Both values are
   recorded in the stage4b ledger entry.
+- **Clip-filled pixels are SATURATED (Pass 2)**: a pixel with no unclipped sample is filled with the
+  brightest clipped sample, a lower bound. It is now flagged SATURATED, not LOW_CONFIDENCE, so
+  Stage 3 measures the star's colour in an annulus and renders the core white. Its value is the clip
+  level times each colour's gain, so on M1 these cores read R:G:B ≈ 0.83:1:1.8 and gave bright
+  stars a blue-magenta rim. Stage 3 applies the same rule to older coadds: a filled patch touching
+  a saturated core counts as saturated. Dropping a clipping frame over the whole core, in every
+  colour, was tried first. It did not change the colour and left speckled halos (too few samples
+  per colour).
+- **Saturated cores in the display**: they are blended to white with a soft edge (Gaussian, 0.35 FWHM),
+  not painted with a hard step. In the kept-as-observed halos, pixels below 30 σ are blended toward a
+  copy smoothed over 0.5 FWHM. Otherwise their raw per-pixel noise shows as a speckled ring where the
+  restored, regularized image takes over.
+- **Star colour in the chroma map (Stage 4a)**: where a star exceeds the noise, the extended image's
+  colour is blended toward the star's own colour (weight P²/(P² + σ²)). The channels' PSFs differ
+  (M1: FWHM R 7.05, G 7.23, B 7.53 px), so a single-PSF star model leaves rings of opposite sign
+  in R and B. Those rendered as coloured fringes and crescents on bright stars.
 - **EDGE** is geometric: few frames cover the pixel. A pixel the frames cover but whose samples
   were mostly masked (next to saturated cores) is LOW_CONFIDENCE. Flagging those as EDGE made
   Stage 3 treat them as empty, which drew a black ring around every bright star.
@@ -626,4 +649,41 @@ recorded in the provenance ledger as an implementation version.
   scale is thresholded at 4σ.
 - **The display** crops to the fully covered area (the crop is recorded)
   and renders fully saturated cores white.
-
+- **Stack surface, emission-masked (Stage 2)**: book §4.1. The polynomial is fitted on 32-px block
+  medians outside the extended emission found at 16 and 32 px scales on the previous fit's
+  residual. Never more than 35% of the field is masked. The mask is one for all channels, found on
+  their inverse-variance weighted residual: per-channel masks each caught their own noise, and the
+  channels' backgrounds then differed (bench, osc: flatness +0.03–0.05σ, η −0.05 to −0.09). On M1 the
+  mask halves the moat around the nebula (−12σ to −6σ); on the simulator it costs about +0.01σ of
+  flatness, and η about 0.03, within the seed scatter. The degree is at most 2 after an accepted
+  parallactic model, whose leftover is an error in the mean slope and curvature (Eq. 4.3), and at
+  most 4 otherwise. The constant is re-anchored from the low quantiles of the star- and
+  emission-free residual, μ = 2·q(15.87%) − q(2.28%). This is book §4.2's noise-corrected low
+  quantile with σ read from the 16th percentile instead of second differences, which faint stars
+  inflate (the anchor then over-corrects by about 0.06σ). Bench: blank sky went from −0.14…−0.21σ
+  to within ±0.07σ, and faint-nebula flux from −4…−11% to about ±2%.
+- **VAR calibration (Stage 2)**: the per-frame noise is measured on frames full of faint stars and
+  comes out high, so VAR overstated the blank-sky noise by 5–11%. Each channel's VAR is scaled by
+  the measured/predicted noise of the emission- and star-free sky (lower-tail spread of z), when that
+  ratio is within [0.8, 1.25]; otherwise VAR is kept and the run warns. The null coadd cannot do this
+  on drizzled data: there it reads ≈1.0 while the true ratio is ≈0.91.
+- **Chroma without a neutral prior (Stage 4a)**: book §7.3. The extended emission's colour ratio is
+  measured on Gaussian-smoothed planes. Each pixel uses the finest of five scales (1.5–24 px) at
+  which the smoothed luminance reaches SNR 15 (colour noise ≈ √3/SNR ≈ 10%; at SNR 5 faint stars
+  were speckled red and green on M1), and the ratio goes to neutral only where even the widest
+  scale has SNR < 3. The former (c + 2σ)/(L + 2σ) took about 25% of R out of a faint red
+  nebula in the science planes, which made M1 look grey.
+- **Pass 2 memory**: rejection runs on blocks of 8192 pixels in float32, with a sort-based median.
+  The scheduler admits tiles by a model measured on this implementation (`pass2_tile_bytes`:
+  20 B per frame-pixel + 10 B per frame-channel-pixel + 24 MiB per tile), not by the book's 10 B
+  frame-stack count. That count left the real peak 3–6× above the budget. The book's function is
+  kept for Exercise 8.4.
+- **Empirical PSF, common sky offset (Stage 3)**: the stamps assumed the stack's zero is exact. A
+  residual level of a fraction of σ, summed over a 71×71 stamp, became PSF wing: on M1, +0.1σ moved
+  1.5% of the encircled energy outside 16 px. The restoration then over-sharpened and drew dark rings
+  round bright stars, and their depth depended on the sky level. One offset, the median outer-ring
+  level over all PSF stars, is now removed before the stamps are cut (`stamp_sky_offset` in the
+  ledger). On M1 the share of bright stars with a ring deeper than 5σ went from 3.5% (before this
+  work) to 2.1%, and the median ring depth from −0.38σ to −0.01σ (`bench/results/m1_real.json`).
+- **Not adopted**: flux scales from 2.5-FWHM apertures with local annuli. Their effect on the
+  point-source SNR efficiency was within the benchmark's ±5% precision, with mixed signs across seeds.

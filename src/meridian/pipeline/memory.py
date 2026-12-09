@@ -52,3 +52,27 @@ def max_concurrent_tiles(n_frames: int, budget_bytes: int, headroom: float = 0.2
     """Tiles that fit at once. 0 means even one tile does not fit: the scheduler must
     switch to frame-chunked rejection (DESIGN §6.2)."""
     return int(budget_bytes * (1 - headroom) // tile_host_bytes(n_frames, geom))
+
+
+# ---------------------------------------------------------------------------------------------------
+# What this implementation's Pass 2 actually holds per tile (the scheduler uses this, not the book's
+# frame-stack count above). Measured with tracemalloc on one 320 px tile (bench tools/tile_peak.py):
+# mono, 24 frames: 85 MiB; OSC Bayer drizzle, 64 frames x 3 colours: 308 MiB. Per frame and pixel: the
+# samples (4 B per channel) plus flat, coverage, rejection and drizzle bookkeeping; per tile: FFT
+# accumulators, transfer functions and the float64 coadd sums. The coefficients round the measurement
+# up, so the model is a bound, not an estimate.
+IMPL_BYTES_PER_FRAME_PIXEL = 20.0
+IMPL_BYTES_PER_FRAME_CHANNEL_PIXEL = 10.0
+IMPL_WORK_BYTES_320 = 24 * MIB
+
+
+def pass2_tile_bytes(n_frames: int, n_channels: int, geom: TileGeometry = TileGeometry()) -> float:
+    pixels = geom.buffered ** 2
+    per = IMPL_BYTES_PER_FRAME_PIXEL + IMPL_BYTES_PER_FRAME_CHANNEL_PIXEL * n_channels
+    return n_frames * pixels * per + IMPL_WORK_BYTES_320 * pixels / 320 ** 2
+
+
+def pass2_concurrent_tiles(n_frames: int, n_channels: int, budget_bytes: int, headroom: float = 0.25,
+                           geom: TileGeometry = TileGeometry()) -> int:
+    """Tiles of this Pass 2 that fit in the budget at once (0: not even one)."""
+    return int(budget_bytes * (1 - headroom) // pass2_tile_bytes(n_frames, n_channels, geom))

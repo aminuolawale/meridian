@@ -52,7 +52,7 @@ def test_photometry_and_noise_match_truth(mono_run):
     # VAR is a calibrated noise estimate on blank sky
     blank = truth < 0.5 * np.median(sd)
     z = (img - truth)[blank] / sd[blank]
-    assert 0.85 < np.std(z) < 1.15
+    assert 0.94 < np.std(z) < 1.06          # VAR calibrated on the blank sky (bench P3; baseline 0.95)
     assert abs(np.mean(z)) < 0.15
 
 

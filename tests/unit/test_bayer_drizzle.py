@@ -43,3 +43,4 @@ def test_too_few_frames_fall_back():
     gm, g = _session(rng.uniform(-5, 5, (12, 2)))
     cov = bayer_drizzle_coverage(gm, g)
     assert not cov["ok"] and "too few" in cov["reason"]
+

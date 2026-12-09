@@ -53,3 +53,15 @@ def test_unimplemented_commands_say_which_milestone(capsys):
 def test_run_rejects_eta_outside_unit_interval(capsys, tmp_path):
     assert main(["run", str(tmp_path), "--eta", "1.5"]) == 2
     assert "[0, 1]" in capsys.readouterr().err
+
+
+def test_pass2_scheduler_model_bounds_measured_tile_peaks():
+    """The scheduler's model must not undercount what a tile really holds (measured with tracemalloc:
+    mono 24 frames 85 MiB, OSC drizzle 64 frames x 3 colours 308 MiB, 320 px tiles)."""
+    from meridian.pipeline.memory import pass2_tile_bytes, pass2_concurrent_tiles
+    assert pass2_tile_bytes(24, 1) >= 85 * MIB
+    assert pass2_tile_bytes(64, 3) >= 308 * MIB
+    assert pass2_tile_bytes(64, 3) <= 1.3 * 308 * MIB         # and is not wildly conservative
+    # M1-like session, 220 frames x 3 colours, 360 px buffered tiles, 27 GiB budget
+    g = TileGeometry(core=256, halo=52)
+    assert pass2_concurrent_tiles(220, 3, 27 * GIB, geom=g) * pass2_tile_bytes(220, 3, g) <= 0.75 * 27 * GIB
