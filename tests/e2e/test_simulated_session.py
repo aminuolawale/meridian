@@ -106,6 +106,19 @@ def test_restore_command_reruns_stages_3_4(mono_run, tmp_path):
     assert 0.5 < r.params_inferred["chi2_nu"] < 2.0
 
 
+def test_coadd_only_writes_just_the_coadd(mono_run, tmp_path):
+    """`--coadd-only` stops after coadd_linear.fits; its pixels equal a full run's coadd."""
+    raw, full = mono_run
+    out = str(tmp_path / "co")
+    assert main(["run", raw, "--out", out, "--coadd-only", "--workers", "4"]) == 0
+    assert sorted(os.listdir(out)) == ["coadd_linear.fits", "run.json"]
+    a = fits.getdata(os.path.join(out, "coadd_linear.fits"), "SCI")
+    b = fits.getdata(os.path.join(full, "coadd_linear.fits"), "SCI")
+    np.testing.assert_allclose(a, b, rtol=1e-5, atol=1e-6 * float(np.nanmax(np.abs(b))))
+    rj = json.load(open(os.path.join(out, "run.json")))
+    assert rj["options"]["coadd_only"] and rj["outputs"]["science"] == {}
+
+
 @pytest.fixture(scope="module")
 def osc_run(tmp_path_factory):
     root = tmp_path_factory.mktemp("sim_osc")

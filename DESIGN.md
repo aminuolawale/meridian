@@ -422,7 +422,7 @@ engineering subsystem exists.
 ## 11. CLI sketch
 
 ```
-meridian run   ./session/ --out ./m42/ --eta 0.5 [--mem 8GiB] [--gpu] [--seed 1]
+meridian run   ./session/ --out ./m42/ --eta 0.5 [--mem 8GiB] [--gpu] [--seed 1] [--coadd-only]
 meridian replay ./m42/run.json            # recompute and diff against archived products
 meridian inspect ./m42/science.fits       # print evidence level, gates fired, fallbacks, η certification
 meridian simulate --recipe sims/rotating_gradient.toml --out ./sim01/

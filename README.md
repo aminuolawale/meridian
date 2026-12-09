@@ -56,7 +56,8 @@ meridian simulate /tmp/sim --osc    # synthetic raw session with known truth in 
 ```
 
 Useful flags for `run`: `--workers N`, `--mem 16GiB` (Pass-2 budget),
-`--exclude DIR`, `--no-star-split`, and `--keep-work`.
+`--exclude DIR`, `--no-star-split`, `--keep-work`, and `--coadd-only` (write only
+`coadd_linear.fits` and `run.json`; run `meridian restore` on it later for the rest).
 
 ## Reading the report
 

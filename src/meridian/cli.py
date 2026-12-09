@@ -33,9 +33,10 @@ def _run(args) -> int:
     opts = RunOptions(input=args.input, out=out, etas=etas, seed=args.seed,
                       workers=args.workers or max(1, os.cpu_count() or 1), mem_bytes=_parse_mem(args.mem),
                       star_split=not args.no_star_split, exclude=args.exclude or [], keep_work=args.keep_work,
-                      drizzle=not args.superpixel)
+                      drizzle=not args.superpixel, coadd_only=args.coadd_only)
     run(opts)
-    print(f"\nNext: meridian inspect {os.path.join(out, 'science_eta' + format(etas[0], 'g') + '.fits')}")
+    first = "coadd_linear.fits" if args.coadd_only else "science_eta" + format(etas[0], "g") + ".fits"
+    print(f"\nNext: meridian inspect {os.path.join(out, first)}")
     return 0
 
 
@@ -51,10 +52,11 @@ def _replay(args) -> int:
     out = args.out or os.path.join(os.path.dirname(os.path.abspath(args.run_json)), "_replay")
     opts = RunOptions(input=o["input"], out=out, etas=o["etas"], seed=o["seed"], workers=o["workers"],
                       mem_bytes=o["mem_bytes"], star_split=o["star_split"], exclude=o.get("exclude", []),
-                      drizzle=o.get("drizzle", True))
+                      drizzle=o.get("drizzle", True), coadd_only=o.get("coadd_only", False))
     run(opts)
     worst = 0.0
-    for name in ["coadd_linear.fits"] + [f"science_eta{e:g}.fits" for e in o["etas"]]:
+    sciences = [] if opts.coadd_only else [f"science_eta{e:g}.fits" for e in o["etas"]]
+    for name in ["coadd_linear.fits"] + sciences:
         a = fits.getdata(os.path.join(os.path.dirname(os.path.abspath(args.run_json)), name), "SCI")
         b = fits.getdata(os.path.join(out, name), "SCI")
         d = float(np.nanmax(np.abs(a - b)) / max(float(np.nanmax(np.abs(a))), 1e-30))
@@ -142,6 +144,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--no-star-split", action="store_true", help="render without PSF star/nebula separation")
     r.add_argument("--exclude", action="append", help="folder to skip (repeatable)")
     r.add_argument("--keep-work", action="store_true", help="keep intermediate work files")
+    r.add_argument("--coadd-only", action="store_true",
+                   help="write only coadd_linear.fits (and run.json); skip colour, restoration and display")
     r.add_argument("--superpixel", action="store_true",
                    help="OSC: stack 2x2 superpixels at half resolution instead of Bayer drizzle at full resolution")
     rp = sub.add_parser("replay", help="rerun from run.json and compare with the archived products")

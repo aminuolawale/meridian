@@ -55,6 +55,7 @@ class RunOptions:
     exclude: list[str] = field(default_factory=list)
     keep_work: bool = False
     drizzle: bool = True               # OSC: Bayer-lattice drizzle at native resolution when dithering allows
+    coadd_only: bool = False           # stop after coadd_linear.fits: no science cubes or display masters
 
 
 class Reporter:
@@ -431,7 +432,7 @@ def run(opts: RunOptions, progress: Callable[[str], None] = print) -> dict[str, 
                        meta=prov, bg_diag=bg_diag, channels=names, bunit=unit)
     coadd_path = os.path.join(opts.out, "coadd_linear.fits")
     outputs = finish(coadd_rec, opts.out, opts.etas, opts.star_split, rep, log, fallback_psf_at=psf_at,
-                     coadd_path=coadd_path)
+                     coadd_path=coadd_path, coadd_only=opts.coadd_only)
 
     # ---- run record -------------------------------------------------------------------------
     frames = {name: [p.summary() for p in g.frames] for name, g in gm.groups.items()}

@@ -200,9 +200,9 @@ def colour_planes(res, cal_dn: dict[str, np.ndarray], color_names: list[str], ps
 
 def finish(coadd: Record, out_dir: str, etas: list[float], star_split: bool, rep: Callable[[str], None],
            log: list[str], fallback_psf_at: Callable[[float, float], np.ndarray] | None = None,
-           coadd_path: str | None = None) -> dict[str, Any]:
+           coadd_path: str | None = None, coadd_only: bool = False) -> dict[str, Any]:
     """Stages 3-4. Appends to coadd.meta. If coadd_path is given, the coadd is written there once its
-    PSF HDU holds the empirical model."""
+    PSF HDU holds the empirical model. coadd_only stops there: no science cubes or display masters."""
     prov = coadd.meta
     names = list(coadd.channels)
     scis = [np.asarray(coadd.sci[i], dtype=np.float32) for i in range(len(names))]
@@ -290,6 +290,9 @@ def finish(coadd: Record, out_dir: str, etas: list[float], star_split: bool, rep
         write_record(coadd, coadd_path, overwrite=True)
         outputs["coadd"] = coadd_path
         rep(f"wrote {coadd_path}")
+        if coadd_only:
+            rep("coadd only: Stages 3-4 skipped (run `meridian restore` on the coadd to make them later)")
+            return outputs
 
     # ---- 3. chrominance denoising --------------------------------------------------------------
     dn: dict[str, np.ndarray] = {}
